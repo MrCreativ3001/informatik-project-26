@@ -20,6 +20,8 @@ repositories {
 dependencies {
     // This dependency is used by the application.
     implementation("com.google.guava:guava:32.1.3-jre")
+
+    implementation(project(":common"))
 }
 
 testing {
@@ -34,5 +36,5 @@ testing {
 
 application {
     // Define the main class for the application.
-    mainClass.set("de.informatik.project.App")
+    mainClass.set("de.informatik.project.server.Server")
 }

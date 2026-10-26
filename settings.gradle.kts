@@ -9,4 +9,6 @@
  */
 
 rootProject.name = "informatik-project-26"
-include("app")
+include("common")
+include("client")
+include("server")
