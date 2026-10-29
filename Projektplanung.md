@@ -13,12 +13,23 @@ Mitglieder:
     3. Serverside Eingabe für die Spieler
 4. Aufgabenfindung
     1. Dokumentation
-    2. Entwicklung Client
+    2. Planung für Client und Server verbindung
+        - Beide Kommunizieren mit Json
+        - Siehe [JSON Pakete](./jsonPakete.md)
+    3. Entwicklung Client
         1. Fenster Öffnen
         2. Assets ins Programm laden
         3. Hauptbildschirm
-    3. Entwicklung Server
-    4. Testing
-    5. Kommentare
-    6. Deployment
+        4. Lokaler Spielmodus machen
+            - Panzer mit: Positionen, Schusscooldown
+            - 
+        5. Mit Multispieler verbinden
+    4. Entwicklung Server
+        1. Server
+            - Websockets für Verbindung
+        2. Webseite
+            - Ein Joysticks, Zwei Knöpfe
+    5. Testing
+    6. Kommentare
+    7. Deployment
 5. 
