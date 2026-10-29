@@ -14,6 +14,9 @@ Mitglieder:
 4. Aufgabenfindung
     1. Dokumentation
     2. Entwicklung Client
+        1. Fenster Öffnen
+        2. Assets ins Programm laden
+        3. Hauptbildschirm
     3. Entwicklung Server
     4. Testing
     5. Kommentare
