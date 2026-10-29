@@ -11,6 +11,8 @@ Mitglieder:
     1. Hauptidee kleines Multiplayer Game
     2. Clientside Spiel
     3. Serverside Eingabe für die Spieler
+    4. Namensfindung
+        - Tiny Remote Tanks
 4. Aufgabenfindung
     1. Dokumentation
     2. Entwicklung Client
