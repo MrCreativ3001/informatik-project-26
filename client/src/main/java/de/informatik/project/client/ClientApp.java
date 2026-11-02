@@ -29,6 +29,10 @@ public class ClientApp {
         frame.setVisible(true);
 
         this.setScene(new MainMenuScene(this));
+
+        // Fenster nach vorne holen
+        frame.toFront();
+        frame.requestFocus();
     }
 
     public void setScene(Scene scene) {

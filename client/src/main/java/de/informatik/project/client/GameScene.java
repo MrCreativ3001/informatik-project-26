@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import de.informatik.project.client.game.GameObject;
+import de.informatik.project.client.game.Player;
+import de.informatik.project.client.game.Tank;
 
 public class GameScene extends Scene {
 
@@ -22,11 +24,7 @@ public class GameScene extends Scene {
     }
 
     private void setup() {
-        this.objects.clear();
-    }
-
-    public void addObject(GameObject object) {
-        this.objects.add(object);
+        this.objects.add(new Tank(Player.P1));
     }
 
     private void update(float deltaSeconds) {
@@ -43,11 +41,19 @@ public class GameScene extends Scene {
 
         this.update(1.0f / 60f);
 
+        // Hintergrund löschen
         g.setColor(Color.BLACK);
         g.fillRect(0, 0, (int) this.size.getWidth(), (int) this.size.getHeight());
+
+        // Zeichnen
         this.draw(g);
 
+        // Repaint anfordern
         this.repaint();
+    }
+
+    public void addObject(GameObject object) {
+        this.objects.add(object);
     }
 
     @Override
