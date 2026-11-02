@@ -15,6 +15,8 @@ Mitglieder:
         - Tiny Remote Tanks
 4. Aufgabenfindung
     1. Dokumentation
+        - Einfügen vom Grafikobjekt ins JPanel
+        - Einfügen und bewegen von Bildern im Grafikobjekt
     2. Planung für Client und Server verbindung
         - Beide Kommunizieren mit Json
         - Siehe [JSON Pakete](./jsonPakete.md)
