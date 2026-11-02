@@ -3,6 +3,7 @@ package de.informatik.project.client;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,8 +32,11 @@ public class GameScene extends Scene {
         this.objects.forEach(obj -> obj.update(this, deltaSeconds));
     }
 
-    private void draw(Graphics g) {
-        this.objects.forEach(obj -> obj.draw(g, this.app.getAssets()));
+    private void draw(Graphics2D g) {
+        this.objects.forEach(obj -> {
+            Graphics2D objectGraphics = (Graphics2D) g.create();
+            obj.draw(objectGraphics, this.app.getAssets());
+        });
     }
 
     @Override
@@ -46,7 +50,7 @@ public class GameScene extends Scene {
         g.fillRect(0, 0, (int) this.size.getWidth(), (int) this.size.getHeight());
 
         // Zeichnen
-        this.draw(g);
+        this.draw((Graphics2D) g);
 
         // Repaint anfordern
         this.repaint();
