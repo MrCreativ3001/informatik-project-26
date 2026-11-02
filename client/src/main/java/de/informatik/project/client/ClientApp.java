@@ -5,9 +5,8 @@ package de.informatik.project.client;
 
 import javax.swing.JComponent;
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 
-public class ClientApp extends JPanel {
+public class ClientApp extends Scene {
     public static void main(String[] args) {
         JFrame frame = new JFrame("Tiny Remote Tanks");
 
@@ -35,6 +34,11 @@ public class ClientApp extends JPanel {
 
         this.scene = scene;
         this.add(scene);
+    }
+
+    @Override
+    public void destroy() {
+
     }
 
 }

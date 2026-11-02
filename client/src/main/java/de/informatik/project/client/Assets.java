@@ -25,6 +25,8 @@ public class Assets {
                 throw new FileNotFoundException("File \"" + path + "\" was not found!");
             }
             BufferedImage image = ImageIO.read(stream);
+
+            images.put(player, image);
         }
     }
 
