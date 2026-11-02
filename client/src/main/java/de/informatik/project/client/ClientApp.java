@@ -4,22 +4,13 @@
 package de.informatik.project.client;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 
-public class ClientApp extends JPanel {
+public class ClientApp {
     public static void main(String[] args) {
-        JFrame frame = new JFrame("Tiny Remote Tanks");
-
         ClientApp app = new ClientApp();
-
-        frame.add(app);
-
-        frame.setSize(700, 500);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-        frame.setVisible(true);
     }
 
+    private JFrame frame;
     private Assets assets;
     private Scene scene;
 
@@ -30,20 +21,27 @@ public class ClientApp extends JPanel {
         } catch (Throwable e) {
             e.printStackTrace();
         }
+        frame = new JFrame("Tiny Remote Tanks");
+
+        frame.setResizable(false);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        frame.setVisible(true);
+
         this.setScene(new MainMenuScene(this));
     }
 
     public void setScene(Scene scene) {
         if (this.scene != null) {
-            this.remove(this.scene);
+            frame.remove(this.scene);
             this.scene.destroy();
         }
         Utils.logInfo("Ändere Scene zu " + scene.getClass().getName());
 
         this.scene = scene;
-        this.add(scene);
+        frame.add(scene);
 
-        this.repaint();
+        frame.pack();
     }
 
     public Assets getAssets() {
