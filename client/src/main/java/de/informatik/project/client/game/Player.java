@@ -1,4 +1,4 @@
-package de.informatik.project.client.tank;
+package de.informatik.project.client.game;
 
 import javax.annotation.Nullable;
 

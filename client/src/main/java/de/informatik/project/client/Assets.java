@@ -9,7 +9,7 @@ import java.util.Map;
 
 import javax.imageio.ImageIO;
 
-import de.informatik.project.client.tank.Player;
+import de.informatik.project.client.game.Player;
 
 public class Assets {
 
