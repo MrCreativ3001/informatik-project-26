@@ -11,6 +11,8 @@ public class Tank extends GameObject {
     private final Player player;
 
     private float angleRad;
+    private float angleSpeedRad;
+    private float throttle;
     private float x;
     private float y;
 
@@ -32,5 +34,18 @@ public class Tank extends GameObject {
         g.rotate(this.angleRad);
 
         g.drawImage(assets.tankImages.get(player), 0, 0, 100, 100, null);
+    }
+
+    /// Throttle ist ein Wert zwischen -1.0 und 1.0
+    public void setThrottle(float throttle) {
+        this.throttle = (float) Math.clamp(throttle, -1.0, 1.0);
+    }
+
+    public void setRotation(float angleRad) {
+        this.angleRad = angleRad;
+    }
+
+    public void setRotationSpeed(float angleSpeedRad) {
+        this.angleSpeedRad = angleSpeedRad;
     }
 }

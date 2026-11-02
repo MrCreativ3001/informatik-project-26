@@ -36,6 +36,7 @@ public class GameScene extends Scene {
         this.objects.forEach(obj -> {
             Graphics2D objectGraphics = (Graphics2D) g.create();
             obj.draw(objectGraphics, this.app.getAssets());
+            objectGraphics.dispose();
         });
     }
 
