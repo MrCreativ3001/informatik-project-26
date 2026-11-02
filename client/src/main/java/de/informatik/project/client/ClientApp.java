@@ -20,17 +20,24 @@ public class ClientApp extends Scene {
         frame.setVisible(true);
     }
 
+    private Assets assets;
     private JComponent scene;
 
     public ClientApp() {
         super();
-        this.scene = new MainMenuScene(this);
+        try {
+            this.assets = new Assets();
+        } catch (Throwable e) {
+            e.printStackTrace();
+        }
+        this.scene = new GameScene(this);
 
         this.add(scene);
     }
 
-    public void setScene(JComponent scene) {
+    public void setScene(Scene scene) {
         this.remove(scene);
+        scene.destroy();
 
         this.scene = scene;
         this.add(scene);
@@ -39,6 +46,10 @@ public class ClientApp extends Scene {
     @Override
     public void destroy() {
 
+    }
+
+    public Assets getAssets() {
+        return assets;
     }
 
 }

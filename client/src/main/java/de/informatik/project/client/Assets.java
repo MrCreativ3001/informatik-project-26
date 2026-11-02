@@ -13,12 +13,13 @@ import de.informatik.project.client.game.Player;
 
 public class Assets {
 
+    public BufferedImage image;
     public Map<Player, BufferedImage> tankImages = new HashMap<>();
 
     private static void loadMultipleTanks(Map<Player, BufferedImage> images, String prefix) throws IOException {
         for (Player player : Player.allPlayers()) {
             String name = player.getColorName();
-            String path = "tank_" + name + ".png";
+            String path = prefix + name + ".png";
 
             InputStream stream = Utils.getFileAsStream(path);
             if (stream == null) {
@@ -30,6 +31,9 @@ public class Assets {
         }
     }
 
-    public Assets() {
+    public Assets() throws IOException {
+        image = ImageIO.read(Utils.getFileAsStream("explosion2.png"));
+
+        loadMultipleTanks(tankImages, "tank_");
     }
 }

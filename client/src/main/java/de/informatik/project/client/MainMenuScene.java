@@ -3,9 +3,8 @@ package de.informatik.project.client;
 import java.awt.event.ActionEvent;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 
-public class MainMenuScene extends JPanel {
+public class MainMenuScene extends Scene {
 
     private final ClientApp app;
 
@@ -20,7 +19,13 @@ public class MainMenuScene extends JPanel {
     }
 
     public void onLokalSpielen(ActionEvent e) {
-        app.setScene(null);
+        GameScene scene = new GameScene(app);
+        app.setScene(scene);
+    }
+
+    @Override
+    public void destroy() {
+
     }
 
 }

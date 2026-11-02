@@ -6,6 +6,6 @@ import javax.annotation.Nullable;
 
 public class Utils {
     public static @Nullable InputStream getFileAsStream(String path) {
-        return Utils.class.getResourceAsStream(path);
+        return Utils.class.getClassLoader().getResourceAsStream(path);
     }
 }
