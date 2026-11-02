@@ -19,6 +19,8 @@ public class MainMenuScene extends Scene {
     }
 
     public void onLokalSpielen(ActionEvent e) {
+        Utils.logInfo("Lokal Spielen gedrückt");
+
         GameScene scene = new GameScene(app);
         app.setScene(scene);
     }

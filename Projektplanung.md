@@ -23,6 +23,7 @@ Mitglieder:
     3. Entwicklung Client
         1. Fenster Öffnen
         2. Assets ins Programm laden
+          - Quelle für zeichnen: https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html
         3. Hauptbildschirm
         4. Lokaler Spielmodus machen
             - Panzer mit: Positionen, Schusscooldown

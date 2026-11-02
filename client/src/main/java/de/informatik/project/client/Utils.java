@@ -8,4 +8,8 @@ public class Utils {
     public static @Nullable InputStream getFileAsStream(String path) {
         return Utils.class.getClassLoader().getResourceAsStream(path);
     }
+
+    public static void logInfo(String text) {
+        System.out.println(text);
+    }
 }

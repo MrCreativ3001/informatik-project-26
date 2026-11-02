@@ -3,10 +3,10 @@
  */
 package de.informatik.project.client;
 
-import javax.swing.JComponent;
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 
-public class ClientApp extends Scene {
+public class ClientApp extends JPanel {
     public static void main(String[] args) {
         JFrame frame = new JFrame("Tiny Remote Tanks");
 
@@ -21,7 +21,7 @@ public class ClientApp extends Scene {
     }
 
     private Assets assets;
-    private JComponent scene;
+    private Scene scene;
 
     public ClientApp() {
         super();
@@ -30,22 +30,20 @@ public class ClientApp extends Scene {
         } catch (Throwable e) {
             e.printStackTrace();
         }
-        this.scene = new GameScene(this);
-
-        this.add(scene);
+        this.setScene(new MainMenuScene(this));
     }
 
     public void setScene(Scene scene) {
-        this.remove(scene);
-        scene.destroy();
+        if (this.scene != null) {
+            this.remove(this.scene);
+            this.scene.destroy();
+        }
+        Utils.logInfo("Ändere Scene zu " + scene.getClass().getName());
 
         this.scene = scene;
         this.add(scene);
-    }
 
-    @Override
-    public void destroy() {
-
+        this.repaint();
     }
 
     public Assets getAssets() {
