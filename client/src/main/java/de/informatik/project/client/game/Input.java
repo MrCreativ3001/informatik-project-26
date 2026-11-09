@@ -1,5 +1,7 @@
 package de.informatik.project.client.game;
 
+import java.awt.event.KeyEvent;
+
 import de.informatik.project.client.Consts;
 
 public interface Input {
@@ -7,33 +9,68 @@ public interface Input {
 
     public void applyInput(Tank tank);
 
-    public record KeyboardInput(Player player, boolean forward, boolean backward, boolean turnClockwise,
-            boolean turnCounterClockwise, boolean shooting)
-            implements Input {
+    public class KeyboardInput implements Input {
+        private static final int FORWARD_INDEX = 0;
+        private static final int BACKWARD_INDEX = 1;
+        private static final int TURN_CLOCKWISE_INDEX = 2;
+        private static final int TURN_COUNTER_CLOCKWISE_INDEX = 3;
+        private static final int SHOOTING_INDEX = 4;
+
+        private final Player player;
+
+        private final int[] keys;
+        private final boolean[] keyStates;
+
+        public KeyboardInput(Player player, int forwardKey, int backwardKey, int turnClockwiseKey,
+                int turnCounterClockwiseKey,
+                int shootKey) {
+            this.player = player;
+
+            keys = new int[] { forwardKey, backwardKey, turnClockwiseKey, turnCounterClockwiseKey, shootKey };
+            keyStates = new boolean[5];
+
+            assert keys.length == keyStates.length;
+        }
+
+        public void onKeyEvent(KeyEvent event, boolean isDown) {
+            for (int i = 0; i < keys.length; i++) {
+                if (event.getKeyCode() != keys[i]) {
+                    continue;
+                }
+
+                keyStates[i] = isDown;
+            }
+        }
+
         @Override
         public void applyInput(Tank tank) {
             // Geschwindigkeit setzen
             float throttle = 0.0f;
-            if (forward && !backward) {
+            if (keyStates[FORWARD_INDEX] && !keyStates[BACKWARD_INDEX]) {
                 throttle = 1.0f;
             }
-            if (backward && !forward) {
+            if (keyStates[BACKWARD_INDEX] && !keyStates[FORWARD_INDEX]) {
                 throttle = -1.0f;
             }
             tank.setThrottle(throttle);
 
             // Rotationsgeschwindigkeit setzen
             float turnDirection = 0.0f;
-            if (turnClockwise && !turnCounterClockwise) {
+            if (keyStates[TURN_CLOCKWISE_INDEX] && !keyStates[TURN_COUNTER_CLOCKWISE_INDEX]) {
                 turnDirection = 1.0f;
             }
-            if (turnCounterClockwise && !turnClockwise) {
+            if (keyStates[TURN_COUNTER_CLOCKWISE_INDEX] && !keyStates[TURN_CLOCKWISE_INDEX]) {
                 turnDirection = -1.0f;
             }
             tank.setRotationSpeed(turnDirection * Consts.KEYBOARD_TURN_SPEED_RADIANS_PER_SECOND);
 
             // Set shooting
-            tank.setShooting(shooting);
+            tank.setShooting(keyStates[SHOOTING_INDEX]);
+        }
+
+        @Override
+        public Player player() {
+            return this.player;
         }
     }
 }

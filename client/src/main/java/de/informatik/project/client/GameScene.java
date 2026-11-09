@@ -80,8 +80,8 @@ public class GameScene extends Scene implements KeyListener {
         this.repaint();
     }
 
-    private KeyboardInput p1Input = new KeyboardInput(Player.P1, false, false, false,
-            false, false);
+    private KeyboardInput p1Input = new KeyboardInput(Player.P1, KeyEvent.VK_W, KeyEvent.VK_S, KeyEvent.VK_D,
+            KeyEvent.VK_A, KeyEvent.VK_SPACE);
 
     public void keyPressed(KeyEvent event) {
         this.onKeyEvent(event, true);
@@ -97,37 +97,7 @@ public class GameScene extends Scene implements KeyListener {
     }
 
     private void onKeyEvent(KeyEvent event, boolean isDown) {
-        boolean forward = p1Input.forward();
-        boolean backward = p1Input.backward();
-        boolean turnClockwise = p1Input.turnClockwise();
-        boolean turnCounterClockwise = p1Input.turnCounterClockwise();
-        boolean shooting = p1Input.shooting();
-
-        if (event.getKeyCode() == KeyEvent.VK_W) {
-            forward = isDown;
-        }
-        if (event.getKeyCode() == KeyEvent.VK_S) {
-            backward = isDown;
-        }
-        if (event.getKeyCode() == KeyEvent.VK_D) {
-            turnClockwise = isDown;
-        }
-        if (event.getKeyCode() == KeyEvent.VK_A) {
-            turnCounterClockwise = isDown;
-        }
-        if (event.getKeyCode() == KeyEvent.VK_SPACE) {
-            shooting = isDown;
-        }
-
-        p1Input = new KeyboardInput(
-                Player.P1,
-                forward,
-                backward,
-                turnClockwise,
-                turnCounterClockwise,
-                shooting);
-
-        Utils.logDebug(p1Input.toString());
+        p1Input.onKeyEvent(event, isDown);
 
         this.applyInput(p1Input);
     }
