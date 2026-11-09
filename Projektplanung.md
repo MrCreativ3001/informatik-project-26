@@ -47,3 +47,9 @@ Mitglieder:
     - Allgemeine Übersicht über unser Projekt
         - Henry
     - Erste Beispiele für die Lehrkrafts
+
+- 09.11.26
+    - Erste Tastensteuerung für die Panzer
+        - Tim
+    - Projekt Doku
+        - Jan
