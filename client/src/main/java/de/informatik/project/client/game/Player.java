@@ -36,13 +36,13 @@ public enum Player {
     public String getColorName() {
         switch (this) {
             case P1:
-                return "dark";
+                return "Dark";
             case P2:
-                return "green";
+                return "Green";
             case P3:
-                return "blue";
+                return "Blue";
             case P4:
-                return "red";
+                return "Red";
             default:
                 throw new IllegalStateException();
         }

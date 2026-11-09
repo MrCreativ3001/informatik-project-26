@@ -20,7 +20,11 @@ public class GameScene extends Scene implements KeyListener {
     private final ClientApp app;
 
     private final Dimension size = new Dimension(1280, 720);
+
     private final List<GameObject> objects = new ArrayList<>();
+    /// Objekte, die am Ende von dem jetzigen Frame hinzugefügt werden
+    /// -> Man darf Listen nicht verändern, während man durch sie durch geht
+    private final List<GameObject> newObjects = new ArrayList<>();
 
     public GameScene(ClientApp app) {
         this.app = app;
@@ -31,15 +35,22 @@ public class GameScene extends Scene implements KeyListener {
     }
 
     private void setup() {
-        this.objects.add(new Tank(Player.P1));
+        addObject(new Tank(Player.P1));
         this.lastUpdateMillis = Utils.getTimeMillis();
     }
 
-    private void update(float deltaSeconds) {
-        this.objects.forEach(obj -> obj.update(this, deltaSeconds));
+    private void updateObjects(float deltaSeconds) {
+        objects.forEach(obj -> obj.update(this, deltaSeconds));
+
+        objects.addAll(newObjects);
+        newObjects.clear();
     }
 
-    private void draw(Graphics2D g) {
+    public void addObject(GameObject object) {
+        this.newObjects.add(object);
+    }
+
+    private void drawObjects(Graphics2D g) {
         this.objects.forEach(obj -> {
             Graphics2D objectGraphics = (Graphics2D) g.create();
             obj.draw(objectGraphics, this.app.getAssets());
@@ -55,7 +66,7 @@ public class GameScene extends Scene implements KeyListener {
 
         long deltaMillis = Utils.getTimeMillis() - this.lastUpdateMillis;
         float deltaSeconds = deltaMillis / 1000.0f;
-        this.update(deltaSeconds);
+        this.updateObjects(deltaSeconds);
         this.lastUpdateMillis += deltaMillis;
 
         // Hintergrund löschen
@@ -63,14 +74,14 @@ public class GameScene extends Scene implements KeyListener {
         g.fillRect(0, 0, (int) this.size.getWidth(), (int) this.size.getHeight());
 
         // Zeichnen
-        this.draw((Graphics2D) g);
+        this.drawObjects((Graphics2D) g);
 
         // Repaint anfordern
         this.repaint();
     }
 
     private KeyboardInput p1Input = new KeyboardInput(Player.P1, false, false, false,
-            false);
+            false, false);
 
     public void keyPressed(KeyEvent event) {
         this.onKeyEvent(event, true);
@@ -90,6 +101,7 @@ public class GameScene extends Scene implements KeyListener {
         boolean backward = p1Input.backward();
         boolean turnClockwise = p1Input.turnClockwise();
         boolean turnCounterClockwise = p1Input.turnCounterClockwise();
+        boolean shooting = p1Input.shooting();
 
         if (event.getKeyCode() == KeyEvent.VK_W) {
             forward = isDown;
@@ -103,13 +115,17 @@ public class GameScene extends Scene implements KeyListener {
         if (event.getKeyCode() == KeyEvent.VK_A) {
             turnCounterClockwise = isDown;
         }
+        if (event.getKeyCode() == KeyEvent.VK_SPACE) {
+            shooting = isDown;
+        }
 
         p1Input = new KeyboardInput(
                 Player.P1,
                 forward,
                 backward,
                 turnClockwise,
-                turnCounterClockwise);
+                turnCounterClockwise,
+                shooting);
 
         Utils.logDebug(p1Input.toString());
 
@@ -124,10 +140,6 @@ public class GameScene extends Scene implements KeyListener {
                 }
             }
         });
-    }
-
-    public void addObject(GameObject object) {
-        this.objects.add(object);
     }
 
     @Override

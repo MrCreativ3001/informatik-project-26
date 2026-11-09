@@ -14,6 +14,9 @@ public class Tank extends GameObject {
     private float angleSpeedRadiansPerSecond;
     private float throttle;
 
+    private boolean isShooting = false;
+    private float shootCooldown = 0.0f;
+
     public Tank(Player player) {
         super(200, 200, Consts.TANK_WIDTH, Consts.TANK_HEIGHT);
         this.player = player;
@@ -25,12 +28,17 @@ public class Tank extends GameObject {
 
         this.x += Math.cos(this.angleRadians) * throttle * Consts.TANK_UNITS_PER_SECOND * deltaSeconds;
         this.y += Math.sin(this.angleRadians) * throttle * Consts.TANK_UNITS_PER_SECOND * deltaSeconds;
+
+        this.shootCooldown -= deltaSeconds;
+        if (this.isShooting) {
+            this.tryShoot(scene);
+        }
     }
 
     @Override
     public void draw(Graphics2D g, Assets assets) {
-        float widthHalf = Consts.TANK_WIDTH / 2;
-        float heightHalf = Consts.TANK_HEIGHT / 2;
+        float widthHalf = getWidth() / 2;
+        float heightHalf = getHeight() / 2;
 
         g.translate(
                 getX() + widthHalf,
@@ -39,6 +47,23 @@ public class Tank extends GameObject {
         g.drawImage(assets.tankImages.get(player), (int) -widthHalf, (int) -heightHalf, (int) getWidth(),
                 (int) getHeight(),
                 null);
+    }
+
+    public void setShooting(boolean shooting) {
+        this.isShooting = shooting;
+    }
+
+    public void tryShoot(GameScene scene) {
+        if (this.shootCooldown > 0.0f) {
+            return;
+        }
+
+        float tankMiddleX = this.x + getWidth() / 2.0f;
+        float tankMiddleY = this.y + getHeight() / 2.0f;
+        Bullet bullet = new Bullet(this.player, tankMiddleX, tankMiddleY, this.angleRadians);
+        scene.addObject(bullet);
+
+        this.shootCooldown = Consts.TANK_SHOOT_COOLDOWN_SECONDS;
     }
 
     /// Throttle ist ein Wert zwischen -1.0 und 1.0

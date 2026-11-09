@@ -8,7 +8,7 @@ public interface Input {
     public void applyInput(Tank tank);
 
     public record KeyboardInput(Player player, boolean forward, boolean backward, boolean turnClockwise,
-            boolean turnCounterClockwise)
+            boolean turnCounterClockwise, boolean shooting)
             implements Input {
         @Override
         public void applyInput(Tank tank) {
@@ -31,6 +31,9 @@ public interface Input {
                 turnDirection = -1.0f;
             }
             tank.setRotationSpeed(turnDirection * Consts.KEYBOARD_TURN_SPEED_RADIANS_PER_SECOND);
+
+            // Set shooting
+            tank.setShooting(shooting);
         }
     }
 }

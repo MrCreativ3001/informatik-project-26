@@ -11,9 +11,10 @@ public class Bullet extends GameObject {
     private Player player;
     private float angleRadians;
 
-    public Bullet(float xMiddle, float yMiddle, float angleRadians) {
+    public Bullet(Player player, float xMiddle, float yMiddle, float angleRadians) {
         super(xMiddle - Consts.BULLET_WIDTH / 2, yMiddle - Consts.BULLET_HEIGHT, Consts.BULLET_WIDTH,
                 Consts.BULLET_HEIGHT);
+        this.player = player;
         this.angleRadians = angleRadians;
     }
 
@@ -25,14 +26,14 @@ public class Bullet extends GameObject {
 
     @Override
     public void draw(Graphics2D g, Assets assets) {
-        float widthHalf = Consts.TANK_WIDTH / 2;
-        float heightHalf = Consts.TANK_HEIGHT / 2;
+        float widthHalf = getWidth() / 2;
+        float heightHalf = getHeight() / 2;
 
         g.translate(
                 getX() + widthHalf,
-                getX() + heightHalf);
-        g.rotate(this.angleRadians - (Math.PI / 2));
-        g.drawImage(assets.tankImages.get(player), (int) -widthHalf, (int) -heightHalf, (int) getWidth(),
+                getY() + heightHalf);
+        g.rotate(this.angleRadians + (Math.PI / 2));
+        g.drawImage(assets.bulletImages.get(player), (int) -widthHalf, (int) -heightHalf, (int) getWidth(),
                 (int) getHeight(),
                 null);
     }
