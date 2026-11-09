@@ -13,34 +13,31 @@ public class Tank extends GameObject {
     private float angleRadians;
     private float angleSpeedRadiansPerSecond;
     private float throttle;
-    private float x;
-    private float y;
 
     public Tank(Player player) {
+        super(200, 200, Consts.TANK_WIDTH, Consts.TANK_HEIGHT);
         this.player = player;
-        this.x = 200;
-        this.y = 200;
     }
 
     @Override
     public void update(GameScene scene, float deltaSeconds) {
         this.angleRadians += angleSpeedRadiansPerSecond * deltaSeconds;
 
-        this.x += Math.cos(this.angleRadians) * throttle;
-        this.y += Math.sin(this.angleRadians) * throttle;
+        this.x += Math.cos(this.angleRadians) * throttle * Consts.TANK_UNITS_PER_SECOND * deltaSeconds;
+        this.y += Math.sin(this.angleRadians) * throttle * Consts.TANK_UNITS_PER_SECOND * deltaSeconds;
     }
 
     @Override
     public void draw(Graphics2D g, Assets assets) {
-        int widthHalf = Consts.TANK_WIDTH / 2;
-        int heightHalf = Consts.TANK_HEIGHT / 2;
+        float widthHalf = Consts.TANK_WIDTH / 2;
+        float heightHalf = Consts.TANK_HEIGHT / 2;
 
         g.translate(
-                x + widthHalf,
-                y + heightHalf);
-        g.rotate(this.angleRadians);
-
-        g.drawImage(assets.tankImages.get(player), -widthHalf, -heightHalf, Consts.TANK_WIDTH, Consts.TANK_HEIGHT,
+                getX() + widthHalf,
+                getX() + heightHalf);
+        g.rotate(this.angleRadians - (Math.PI / 2));
+        g.drawImage(assets.tankImages.get(player), (int) -widthHalf, (int) -heightHalf, (int) getWidth(),
+                (int) getHeight(),
                 null);
     }
 

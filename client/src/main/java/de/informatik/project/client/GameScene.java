@@ -32,7 +32,7 @@ public class GameScene extends Scene implements KeyListener {
 
     private void setup() {
         this.objects.add(new Tank(Player.P1));
-        this.lastUpdateSeconds = Utils.getTimeSeconds();
+        this.lastUpdateMillis = Utils.getTimeMillis();
     }
 
     private void update(float deltaSeconds) {
@@ -47,15 +47,16 @@ public class GameScene extends Scene implements KeyListener {
         });
     }
 
-    private float lastUpdateSeconds = 0.0f;
+    private long lastUpdateMillis = 0;
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        float deltaSeconds = Utils.getTimeSeconds() - this.lastUpdateSeconds;
+        long deltaMillis = Utils.getTimeMillis() - this.lastUpdateMillis;
+        float deltaSeconds = deltaMillis / 1000.0f;
         this.update(deltaSeconds);
-        this.lastUpdateSeconds += deltaSeconds;
+        this.lastUpdateMillis += deltaMillis;
 
         // Hintergrund löschen
         g.setColor(Color.BLACK);
@@ -72,7 +73,6 @@ public class GameScene extends Scene implements KeyListener {
             false);
 
     public void keyPressed(KeyEvent event) {
-        System.out.println("PRESS");
         this.onKeyEvent(event, true);
     }
 
@@ -104,16 +104,16 @@ public class GameScene extends Scene implements KeyListener {
             turnCounterClockwise = isDown;
         }
 
-        Input input = new KeyboardInput(
+        p1Input = new KeyboardInput(
                 Player.P1,
                 forward,
                 backward,
                 turnClockwise,
                 turnCounterClockwise);
 
-        Utils.logDebug(input.toString());
+        Utils.logDebug(p1Input.toString());
 
-        this.applyInput(input);
+        this.applyInput(p1Input);
     }
 
     private void applyInput(Input input) {

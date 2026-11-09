@@ -1,0 +1,44 @@
+package de.informatik.project.client.game;
+
+import java.awt.Graphics2D;
+
+import de.informatik.project.client.Assets;
+import de.informatik.project.client.Consts;
+import de.informatik.project.client.GameScene;
+
+public class Bullet extends GameObject {
+
+    private Player player;
+    private float angleRadians;
+
+    public Bullet(float xMiddle, float yMiddle, float angleRadians) {
+        super(xMiddle - Consts.BULLET_WIDTH / 2, yMiddle - Consts.BULLET_HEIGHT, Consts.BULLET_WIDTH,
+                Consts.BULLET_HEIGHT);
+        this.angleRadians = angleRadians;
+    }
+
+    @Override
+    public void update(GameScene scene, float deltaSeconds) {
+        this.x += (float) Math.cos(angleRadians) * Consts.BULLET_UNITS_PER_SECOND * deltaSeconds;
+        this.y += (float) Math.sin(angleRadians) * Consts.BULLET_UNITS_PER_SECOND * deltaSeconds;
+    }
+
+    @Override
+    public void draw(Graphics2D g, Assets assets) {
+        float widthHalf = Consts.TANK_WIDTH / 2;
+        float heightHalf = Consts.TANK_HEIGHT / 2;
+
+        g.translate(
+                getX() + widthHalf,
+                getX() + heightHalf);
+        g.rotate(this.angleRadians - (Math.PI / 2));
+        g.drawImage(assets.tankImages.get(player), (int) -widthHalf, (int) -heightHalf, (int) getWidth(),
+                (int) getHeight(),
+                null);
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+}
