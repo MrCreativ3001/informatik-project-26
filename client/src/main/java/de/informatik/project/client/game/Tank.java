@@ -34,7 +34,7 @@ public class Tank extends GameObject {
 
         g.translate(
                 getX() + widthHalf,
-                getX() + heightHalf);
+                getY() + heightHalf);
         g.rotate(this.angleRadians - (Math.PI / 2));
         g.drawImage(assets.tankImages.get(player), (int) -widthHalf, (int) -heightHalf, (int) getWidth(),
                 (int) getHeight(),
