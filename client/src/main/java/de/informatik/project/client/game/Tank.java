@@ -3,15 +3,15 @@ package de.informatik.project.client.game;
 import java.awt.Graphics2D;
 
 import de.informatik.project.client.Assets;
+import de.informatik.project.client.Consts;
 import de.informatik.project.client.GameScene;
-import de.informatik.project.client.Utils;
 
 public class Tank extends GameObject {
 
     private final Player player;
 
-    private float angleRad;
-    private float angleSpeedRad;
+    private float angleRadians;
+    private float angleSpeedRadiansPerSecond;
     private float throttle;
     private float x;
     private float y;
@@ -24,16 +24,24 @@ public class Tank extends GameObject {
 
     @Override
     public void update(GameScene scene, float deltaSeconds) {
-        // this.x += 1;
-        this.angleRad += Utils.PI / 100;
+        this.angleRadians += angleSpeedRadiansPerSecond * deltaSeconds;
+
+        this.x += Math.cos(this.angleRadians) * throttle;
+        this.y += Math.sin(this.angleRadians) * throttle;
     }
 
     @Override
     public void draw(Graphics2D g, Assets assets) {
-        g.translate(x, y);
-        g.rotate(this.angleRad);
+        int widthHalf = Consts.TANK_WIDTH / 2;
+        int heightHalf = Consts.TANK_HEIGHT / 2;
 
-        g.drawImage(assets.tankImages.get(player), 0, 0, 100, 100, null);
+        g.translate(
+                x + widthHalf,
+                y + heightHalf);
+        g.rotate(this.angleRadians);
+
+        g.drawImage(assets.tankImages.get(player), -widthHalf, -heightHalf, Consts.TANK_WIDTH, Consts.TANK_HEIGHT,
+                null);
     }
 
     /// Throttle ist ein Wert zwischen -1.0 und 1.0
@@ -42,10 +50,15 @@ public class Tank extends GameObject {
     }
 
     public void setRotation(float angleRad) {
-        this.angleRad = angleRad;
+        this.angleRadians = angleRad;
     }
 
-    public void setRotationSpeed(float angleSpeedRad) {
-        this.angleSpeedRad = angleSpeedRad;
+    public void setRotationSpeed(float angleSpeedRadiansPerSecond) {
+        this.angleSpeedRadiansPerSecond = angleSpeedRadiansPerSecond;
+        System.out.println(this.angleSpeedRadiansPerSecond + " ," + this.angleRadians);
+    }
+
+    public Player getPlayer() {
+        return player;
     }
 }

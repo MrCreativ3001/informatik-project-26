@@ -4,14 +4,18 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.List;
 
 import de.informatik.project.client.game.GameObject;
+import de.informatik.project.client.game.Input;
+import de.informatik.project.client.game.Input.KeyboardInput;
 import de.informatik.project.client.game.Player;
 import de.informatik.project.client.game.Tank;
 
-public class GameScene extends Scene {
+public class GameScene extends Scene implements KeyListener {
 
     private final ClientApp app;
 
@@ -22,10 +26,13 @@ public class GameScene extends Scene {
         this.app = app;
 
         this.setup();
+
+        this.addKeyListener(this);
     }
 
     private void setup() {
         this.objects.add(new Tank(Player.P1));
+        this.lastUpdateSeconds = Utils.getTimeSeconds();
     }
 
     private void update(float deltaSeconds) {
@@ -40,11 +47,15 @@ public class GameScene extends Scene {
         });
     }
 
+    private float lastUpdateSeconds = 0.0f;
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        this.update(1.0f / 60f);
+        float deltaSeconds = Utils.getTimeSeconds() - this.lastUpdateSeconds;
+        this.update(deltaSeconds);
+        this.lastUpdateSeconds += deltaSeconds;
 
         // Hintergrund löschen
         g.setColor(Color.BLACK);
@@ -55,6 +66,64 @@ public class GameScene extends Scene {
 
         // Repaint anfordern
         this.repaint();
+    }
+
+    private KeyboardInput p1Input = new KeyboardInput(Player.P1, false, false, false,
+            false);
+
+    public void keyPressed(KeyEvent event) {
+        System.out.println("PRESS");
+        this.onKeyEvent(event, true);
+    }
+
+    public void keyReleased(KeyEvent event) {
+        this.onKeyEvent(event, false);
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+        // Empty
+    }
+
+    private void onKeyEvent(KeyEvent event, boolean isDown) {
+        boolean forward = p1Input.forward();
+        boolean backward = p1Input.backward();
+        boolean turnClockwise = p1Input.turnClockwise();
+        boolean turnCounterClockwise = p1Input.turnCounterClockwise();
+
+        if (event.getKeyCode() == KeyEvent.VK_W) {
+            forward = isDown;
+        }
+        if (event.getKeyCode() == KeyEvent.VK_S) {
+            backward = isDown;
+        }
+        if (event.getKeyCode() == KeyEvent.VK_D) {
+            turnClockwise = isDown;
+        }
+        if (event.getKeyCode() == KeyEvent.VK_A) {
+            turnCounterClockwise = isDown;
+        }
+
+        Input input = new KeyboardInput(
+                Player.P1,
+                forward,
+                backward,
+                turnClockwise,
+                turnCounterClockwise);
+
+        Utils.logDebug(input.toString());
+
+        this.applyInput(input);
+    }
+
+    private void applyInput(Input input) {
+        objects.forEach(obj -> {
+            if (obj instanceof Tank tank) {
+                if (tank.getPlayer() == input.player()) {
+                    input.applyInput(tank);
+                }
+            }
+        });
     }
 
     public void addObject(GameObject object) {

@@ -46,6 +46,7 @@ public class ClientApp {
         frame.add(scene);
 
         frame.pack();
+        this.scene.requestFocusInWindow();
     }
 
     public Assets getAssets() {
