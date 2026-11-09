@@ -3,6 +3,8 @@
  */
 package de.informatik.project.server;
 
+import de.informatik.project.common.Common;
+
 public class Server {
     public static void main(String[] args) {
         Common.test();
