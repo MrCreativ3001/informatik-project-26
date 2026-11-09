@@ -38,3 +38,12 @@ Mitglieder:
     6. Kommentare
     7. Deployment
 5. 
+
+## Abgeschlossene Aufgaben
+- 2.11.26
+    - Rotierender Panzer
+        - Tim
+        - Jan
+    - Allgemeine Übersicht über unser Projekt
+        - Henry
+    - Erste Beispiele für die Lehrkrafts
