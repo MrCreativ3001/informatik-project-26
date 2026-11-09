@@ -38,3 +38,18 @@ Mitglieder:
     6. Kommentare
     7. Deployment
 5. 
+
+## Abgeschlossene Aufgaben
+- 2.11.26
+    - Rotierender Panzer
+        - Tim
+        - Jan
+    - Allgemeine Übersicht über unser Projekt
+        - Henry
+    - Erste Beispiele für die Lehrkrafts
+
+- 09.11.26
+    - Erste Tastensteuerung für die Panzer
+        - Tim
+    - Projekt Doku
+        - Jan
