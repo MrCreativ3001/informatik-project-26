@@ -13,7 +13,8 @@ import de.informatik.project.client.game.Player;
 
 public class Assets {
 
-    public BufferedImage image;
+    public BufferedImage icon;
+
     public Map<Player, BufferedImage> tankImages = new HashMap<>();
     public Map<Player, BufferedImage> bulletImages = new HashMap<>();
 
@@ -38,7 +39,7 @@ public class Assets {
     }
 
     public Assets() throws IOException {
-        image = ImageIO.read(Utils.getFileAsStream("explosion2.png"));
+        icon = ImageIO.read(Utils.getFileAsStream("tank_huge.png"));
 
         loadMultipleImages(tankImages, "tank_", ".png", false);
         loadMultipleImages(bulletImages, "bullet", "2_outline.png", true);

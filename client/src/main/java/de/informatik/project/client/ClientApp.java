@@ -25,6 +25,7 @@ public class ClientApp {
 
         frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setIconImage(assets.icon);
 
         frame.setVisible(true);
 
