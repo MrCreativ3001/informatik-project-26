@@ -3,6 +3,8 @@
  */
 package de.informatik.project.client;
 
+import java.awt.Cursor;
+
 import javax.swing.JFrame;
 
 public class ClientApp {
@@ -20,12 +22,15 @@ public class ClientApp {
             this.assets = new Assets();
         } catch (Throwable e) {
             e.printStackTrace();
+            return;
         }
         frame = new JFrame("Tiny Remote Tanks");
 
         frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setIconImage(assets.icon);
+
+        frame.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
 
         frame.setVisible(true);
 

@@ -1,12 +1,35 @@
 package de.informatik.project.client;
 
+import java.awt.Image;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.InputStream;
 
-import javax.annotation.Nullable;
+import javax.imageio.ImageIO;
 
 public class Utils {
-    public static @Nullable InputStream getFileAsStream(String path) {
-        return Utils.class.getClassLoader().getResourceAsStream(path);
+    public static InputStream getFileAsStream(String path) throws IOException {
+        InputStream stream = Utils.class.getClassLoader().getResourceAsStream(path);
+        if (stream == null) {
+            throw new FileNotFoundException("File \"" + path + "\" was not found!");
+        }
+        return stream;
+    }
+
+    public static Image loadImage(String path) throws IOException {
+        InputStream stream = getFileAsStream(path);
+
+        Image image;
+        try {
+            image = ImageIO.read(stream);
+        } catch (IOException e) {
+            IOException fileException = new IOException("Failed to load file \"" + path + "\" as image!", e);
+            throw fileException;
+        } finally {
+            stream.close();
+        }
+
+        return image;
     }
 
     public static void logInfo(String text) {

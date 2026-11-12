@@ -1,24 +1,20 @@
 package de.informatik.project.client;
 
-import java.awt.image.BufferedImage;
-import java.io.FileNotFoundException;
+import java.awt.Image;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
-
-import javax.imageio.ImageIO;
 
 import de.informatik.project.client.game.Player;
 
 public class Assets {
 
-    public BufferedImage icon;
+    public Image icon;
 
-    public Map<Player, BufferedImage> tankImages = new HashMap<>();
-    public Map<Player, BufferedImage> bulletImages = new HashMap<>();
+    public Map<Player, Image> tankImages = new HashMap<>();
+    public Map<Player, Image> bulletImages = new HashMap<>();
 
-    private static void loadMultipleImages(Map<Player, BufferedImage> images, String prefix, String suffix,
+    private static void loadMultipleImages(Map<Player, Image> images, String prefix, String suffix,
             boolean firstLetterIsCapatilized) throws IOException {
         for (Player player : Player.allPlayers()) {
             String name = player.getColorName();
@@ -28,18 +24,14 @@ public class Assets {
 
             String path = prefix + name + suffix;
 
-            InputStream stream = Utils.getFileAsStream(path);
-            if (stream == null) {
-                throw new FileNotFoundException("File \"" + path + "\" was not found!");
-            }
-            BufferedImage image = ImageIO.read(stream);
+            Image image = Utils.loadImage(path);
 
             images.put(player, image);
         }
     }
 
     public Assets() throws IOException {
-        icon = ImageIO.read(Utils.getFileAsStream("tank_huge.png"));
+        icon = Utils.loadImage("tank_huge.png");
 
         loadMultipleImages(tankImages, "tank_", ".png", false);
         loadMultipleImages(bulletImages, "bullet", "2_outline.png", true);
