@@ -60,3 +60,8 @@ Mitglieder:
             ```bash
             "Wir müssen nach diesem Beispiel klassendiagramne erstellen. Nimm alle Schon vorhandennen klassen und mache eine übersicht als ersten scatch sozusagen. Am ende soll das game ja so sein das man per Tastatur die Kleinen panzer auf der karte steuern kann, man leben hat die man abschießen kann, ein leaderboard und eventuell ein paar kleine booster für die panzer die man einsammeln kann. Lege dafür das Dokument "Kassendiagramm.md" an und nutze Markdown mit dem Klassendiagramm feature von Mermade um diese zu erstellen
             ```
+- 12.11.26
+    - Implementation Curser
+        - Tim
+    Implementation Bullet
+        - Tim
