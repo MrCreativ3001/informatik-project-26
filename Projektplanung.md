@@ -1,6 +1,7 @@
 # Projektplanung
 
 Mitglieder:
+
 - Tim
 - Henry
 - Jan
@@ -25,11 +26,10 @@ Mitglieder:
     3. Entwicklung Client
         1. Fenster Öffnen
         2. Assets ins Programm laden
-          - Quelle für zeichnen: https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html
+            - Quelle für zeichnen: <https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html>
         3. Hauptbildschirm
         4. Lokaler Spielmodus machen
             - Panzer mit: Positionen, Schusscooldown
-            - 
         5. Mit Multispieler verbinden
     4. Entwicklung Server
         1. Server
@@ -39,7 +39,7 @@ Mitglieder:
     5. Testing
     6. Kommentare
     7. Deployment
-5. 
+5.
 
 ## Abgeschlossene Aufgaben
 
@@ -78,6 +78,7 @@ Mitglieder:
         ```text
         Wir haben aktuell das problem das die geschossene kugel, wenn der panzer nach links oder nach rechts zeigt nicht mittig in der textur erscheint, nach oben und unten jedoch schon. Kannst du einmal suchen woran das liegt
         ```
+
     - Kollisionen
         - Tim
         - Wände (als Tile) hinzugefügt (Bilder laden, zeichnen)
@@ -85,4 +86,3 @@ Mitglieder:
     - Hintergrund
         - Sand als Tile hinzugefügt
         - Am start wird der Hintergrund generiert
-
