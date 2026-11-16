@@ -7,7 +7,6 @@ import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 import de.informatik.project.client.game.GameObject;
@@ -28,6 +27,7 @@ public class GameScene extends Scene implements KeyListener {
     /// Objekte, die am Ende von dem jetzigen Frame hinzugefügt werden
     /// -> Man darf Listen nicht verändern, während man durch sie durch geht
     private final List<GameObject> newObjects = new ArrayList<>();
+    private final List<GameObject> removedObjects = new ArrayList<>();
 
     public GameScene(ClientApp app) {
         this.app = app;
@@ -58,14 +58,20 @@ public class GameScene extends Scene implements KeyListener {
 
         objects.addAll(newObjects);
         newObjects.clear();
+        objects.removeAll(removedObjects);
+        removedObjects.clear();
     }
 
     public void addObject(GameObject object) {
         this.newObjects.add(object);
     }
 
-    public Iterator<GameObject> objects() {
-        return this.objects.iterator();
+    public void removeObject(GameObject object) {
+        this.removedObjects.add(object);
+    }
+
+    public Iterable<GameObject> objects() {
+        return this.objects;
     }
 
     private void drawObjects(Graphics2D g) {

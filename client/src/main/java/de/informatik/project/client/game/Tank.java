@@ -74,6 +74,11 @@ public class Tank extends GameObject {
         this.shootCooldown = Consts.TANK_SHOOT_COOLDOWN_SECONDS;
     }
 
+    public void damage(Bullet bullet) {
+        System.out.println("Spieler " + getPlayer() + " wurde getroffen");
+        // TODO
+    }
+
     /// Throttle ist ein Wert zwischen -1.0 und 1.0
     public void setThrottle(float throttle) {
         this.throttle = (float) Math.clamp(throttle, -1.0, 1.0);

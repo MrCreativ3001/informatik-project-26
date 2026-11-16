@@ -22,6 +22,15 @@ public class Bullet extends GameObject {
     public void update(GameScene scene, float deltaSeconds) {
         this.x += (float) Math.cos(angleRadians) * Consts.BULLET_UNITS_PER_SECOND * deltaSeconds;
         this.y += (float) Math.sin(angleRadians) * Consts.BULLET_UNITS_PER_SECOND * deltaSeconds;
+
+        for (Tank tank : allCollisionsWith(scene, Tank.class)) {
+            if (tank.getPlayer() == getPlayer()) {
+                continue;
+            }
+
+            tank.damage(this);
+            scene.removeObject(this);
+        }
     }
 
     @Override
