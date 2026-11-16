@@ -1,10 +1,12 @@
 # Projektplanung
+
 Mitglieder:
 - Tim
 - Henry
 - Jan
 
 ## Vorgehensweise
+
 1. Einrichten der Programierumgebung (Vscode & Github)
 2. Einrichten von Gradle
 3. Ideenfindung
@@ -40,6 +42,7 @@ Mitglieder:
 5. 
 
 ## Abgeschlossene Aufgaben
+
 - 2.11.26
     - Rotierender Panzer
         - Tim
@@ -56,10 +59,12 @@ Mitglieder:
     - Klassendiagramme
         - Henry
         - Jan
-        - Erstellt mir KI mir unseren Handgeschriebenen vorlagen. 
-            ```bash
+        - Erstellt mir KI mir unseren Handgeschriebenen vorlagen.
+
+            ```text
             "Wir müssen nach diesem Beispiel klassendiagramne erstellen. Nimm alle Schon vorhandennen klassen und mache eine übersicht als ersten scatch sozusagen. Am ende soll das game ja so sein das man per Tastatur die Kleinen panzer auf der karte steuern kann, man leben hat die man abschießen kann, ein leaderboard und eventuell ein paar kleine booster für die panzer die man einsammeln kann. Lege dafür das Dokument "Kassendiagramm.md" an und nutze Markdown mit dem Klassendiagramm feature von Mermade um diese zu erstellen
             ```
+
 - 12.11.26
     - Implementation Curser
         - Tim
@@ -69,6 +74,7 @@ Mitglieder:
     - Grafische Fixes Bullet
         - Jan
         - 
-        ```bash
+
+        ```text
         Wir haben aktuell das problem das die geschossene kugel, wenn der panzer nach links oder nach rechts zeigt nicht mittig in der textur erscheint, nach oben und unten jedoch schon. Kannst du einmal suchen woran das liegt
         ```
