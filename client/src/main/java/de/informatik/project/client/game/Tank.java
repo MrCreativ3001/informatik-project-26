@@ -61,7 +61,14 @@ public class Tank extends GameObject {
 
         float tankMiddleX = this.x + getWidth() / 2.0f;
         float tankMiddleY = this.y + getHeight() / 2.0f;
-        Bullet bullet = new Bullet(this.player, tankMiddleX, tankMiddleY, this.angleRadians);
+        // Abstand von der Panzermitte bis zur Rohrspitze plus halbe Kugellänge,
+        // damit die Kugel komplett vor dem Rohr erscheint
+        float spawnDistance = getHeight() / 2.0f + Consts.BULLET_HEIGHT / 2.0f;
+
+        float spawnX = tankMiddleX + (float) Math.cos(this.angleRadians) * spawnDistance;
+        float spawnY = tankMiddleY + (float) Math.sin(this.angleRadians) * spawnDistance;
+
+        Bullet bullet = new Bullet(this.player, spawnX, spawnY, this.angleRadians);
         scene.addObject(bullet);
 
         this.shootCooldown = Consts.TANK_SHOOT_COOLDOWN_SECONDS;
