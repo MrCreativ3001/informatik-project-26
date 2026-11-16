@@ -1,7 +1,8 @@
 package de.informatik.project.client.game;
 
 import java.awt.Graphics2D;
-import java.util.Iterator;
+import java.util.ArrayList;
+import java.util.List;
 
 import de.informatik.project.client.Assets;
 import de.informatik.project.client.GameScene;
@@ -35,9 +36,7 @@ public abstract class GameObject {
             return moveX;
         }
 
-        Iterator<GameObject> objects = scene.objects();
-        while (objects.hasNext()) {
-            GameObject obj = objects.next();
+        for (GameObject obj : scene.objects()) {
             if (obj == this) {
                 continue;
             }
@@ -78,9 +77,7 @@ public abstract class GameObject {
             return moveY;
         }
 
-        Iterator<GameObject> objects = scene.objects();
-        while (objects.hasNext()) {
-            GameObject obj = objects.next();
+        for (GameObject obj : scene.objects()) {
             if (obj == this) {
                 continue;
             }
@@ -114,6 +111,27 @@ public abstract class GameObject {
         }
 
         return moveY;
+    }
+
+    public boolean isCollidingWith(GameObject other) {
+        return Utils.isColliding(getX(), getWidth(), other.getX(), other.getHeight())
+                && Utils.isColliding(getY(), getHeight(), other.getY(), other.getHeight());
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends GameObject> List<T> allCollisionsWith(GameScene scene, Class<T> clazz) {
+        List<T> collisions = new ArrayList<>();
+        for (GameObject obj : scene.objects()) {
+            if (!clazz.isInstance(obj)) {
+                continue;
+            }
+
+            if (isCollidingWith(obj)) {
+                collisions.add((T) obj);
+            }
+        }
+
+        return collisions;
     }
 
     public float getX() {
