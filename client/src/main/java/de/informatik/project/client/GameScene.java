@@ -7,6 +7,7 @@ import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import de.informatik.project.client.game.GameObject;
@@ -14,6 +15,8 @@ import de.informatik.project.client.game.Input;
 import de.informatik.project.client.game.Input.KeyboardInput;
 import de.informatik.project.client.game.Player;
 import de.informatik.project.client.game.Tank;
+import de.informatik.project.client.game.Wall;
+import de.informatik.project.client.game.Wall.WallType;
 
 public class GameScene extends Scene implements KeyListener {
 
@@ -36,6 +39,9 @@ public class GameScene extends Scene implements KeyListener {
 
     private void setup() {
         addObject(new Tank(Player.P1));
+
+        addObject(new Wall(WallType.MetalCrate, 400, 400));
+
         this.lastUpdateMillis = Utils.getTimeMillis();
     }
 
@@ -48,6 +54,10 @@ public class GameScene extends Scene implements KeyListener {
 
     public void addObject(GameObject object) {
         this.newObjects.add(object);
+    }
+
+    public Iterator<GameObject> objects() {
+        return this.objects.iterator();
     }
 
     private void drawObjects(Graphics2D g) {

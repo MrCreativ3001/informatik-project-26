@@ -43,4 +43,8 @@ public class Utils {
     public static long getTimeMillis() {
         return System.currentTimeMillis();
     }
+
+    public static boolean isColliding(float x1, float w1, float x2, float w2) {
+        return (x1 + w1) > x2 && (x2 + w2) > x1;
+    }
 }

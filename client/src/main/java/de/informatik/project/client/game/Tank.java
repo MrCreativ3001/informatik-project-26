@@ -26,8 +26,9 @@ public class Tank extends GameObject {
     public void update(GameScene scene, float deltaSeconds) {
         this.angleRadians += angleSpeedRadiansPerSecond * deltaSeconds;
 
-        this.x += Math.cos(this.angleRadians) * throttle * Consts.TANK_UNITS_PER_SECOND * deltaSeconds;
-        this.y += Math.sin(this.angleRadians) * throttle * Consts.TANK_UNITS_PER_SECOND * deltaSeconds;
+        float moveX = (float) Math.cos(this.angleRadians) * throttle * Consts.TANK_UNITS_PER_SECOND * deltaSeconds;
+        float moveY = (float) Math.sin(this.angleRadians) * throttle * Consts.TANK_UNITS_PER_SECOND * deltaSeconds;
+        this.move(scene, moveX, moveY);
 
         this.shootCooldown -= deltaSeconds;
         if (this.isShooting) {
