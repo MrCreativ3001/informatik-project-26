@@ -12,7 +12,7 @@ public class Bullet extends GameObject {
     private float angleRadians;
 
     public Bullet(Player player, float xMiddle, float yMiddle, float angleRadians) {
-        super(xMiddle - Consts.BULLET_WIDTH / 2, yMiddle - Consts.BULLET_HEIGHT, Consts.BULLET_WIDTH,
+        super(xMiddle - Consts.BULLET_WIDTH / 2, yMiddle - Consts.BULLET_HEIGHT / 2, Consts.BULLET_WIDTH,
                 Consts.BULLET_HEIGHT);
         this.player = player;
         this.angleRadians = angleRadians;
