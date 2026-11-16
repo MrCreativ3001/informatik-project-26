@@ -73,8 +73,12 @@ Mitglieder:
 - 16.11.26
     - Grafische Fixes Bullet
         - Jan
-        - 
+        - KI-Prompt
 
         ```text
         Wir haben aktuell das problem das die geschossene kugel, wenn der panzer nach links oder nach rechts zeigt nicht mittig in der textur erscheint, nach oben und unten jedoch schon. Kannst du einmal suchen woran das liegt
         ```
+    - Kollisionen
+        - Tim
+        - Wände hinzugefügt (Bilder laden, zeichnen)
+        - gucken ob panzer der Panzer beim bewegen sich in eine Wand bewegt -> ihn zurückbewegen
