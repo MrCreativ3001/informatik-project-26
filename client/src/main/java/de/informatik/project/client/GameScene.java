@@ -15,8 +15,8 @@ import de.informatik.project.client.game.Input;
 import de.informatik.project.client.game.Input.KeyboardInput;
 import de.informatik.project.client.game.Player;
 import de.informatik.project.client.game.Tank;
-import de.informatik.project.client.game.Wall;
-import de.informatik.project.client.game.Wall.WallType;
+import de.informatik.project.client.game.Tile;
+import de.informatik.project.client.game.Tile.TileType;
 
 public class GameScene extends Scene implements KeyListener {
 
@@ -38,9 +38,17 @@ public class GameScene extends Scene implements KeyListener {
     }
 
     private void setup() {
-        addObject(new Tank(Player.P1));
+        // Boden:
+        // - Wichtig: vor den Panzer hinzufügen, damit sie davor gezeichnet werden
+        int tilesX = (size.width / Consts.TILE_SIZE) + 1;
+        int tilesY = (size.height / Consts.TILE_SIZE) + 1;
+        for (int x = 0; x < tilesX; x++) {
+            for (int y = 0; y < tilesY; y++) {
+                addObject(new Tile(TileType.Sand, x * Consts.TILE_SIZE, y * Consts.TILE_SIZE));
+            }
+        }
 
-        addObject(new Wall(WallType.MetalCrate, 400, 400));
+        addObject(new Tank(Player.P1));
 
         this.lastUpdateMillis = Utils.getTimeMillis();
     }

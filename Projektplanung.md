@@ -80,5 +80,9 @@ Mitglieder:
         ```
     - Kollisionen
         - Tim
-        - Wände hinzugefügt (Bilder laden, zeichnen)
+        - Wände (als Tile) hinzugefügt (Bilder laden, zeichnen)
         - gucken ob panzer der Panzer beim bewegen sich in eine Wand bewegt -> ihn zurückbewegen
+    - Hintergrund
+        - Sand als Tile hinzugefügt
+        - Am start wird der Hintergrund generiert
+

@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import de.informatik.project.client.game.Player;
-import de.informatik.project.client.game.Wall.WallType;
+import de.informatik.project.client.game.Tile.TileType;
 
 public class Assets {
 
@@ -14,7 +14,7 @@ public class Assets {
 
     public Map<Player, Image> tankImages = new HashMap<>();
     public Map<Player, Image> bulletImages = new HashMap<>();
-    public Map<WallType, Image> wallImages = new HashMap<>();
+    public Map<TileType, Image> wallImages = new HashMap<>();
 
     private static void loadMultipleImages(Map<Player, Image> images, String prefix, String suffix,
             boolean firstLetterIsCapatilized) throws IOException {
@@ -38,7 +38,7 @@ public class Assets {
         loadMultipleImages(tankImages, "tank_", ".png", false);
         loadMultipleImages(bulletImages, "bullet", "2_outline.png", true);
 
-        for (WallType wall : WallType.all()) {
+        for (TileType wall : TileType.all()) {
             wallImages.put(wall, Utils.loadImage(wall.getPath()));
         }
     }

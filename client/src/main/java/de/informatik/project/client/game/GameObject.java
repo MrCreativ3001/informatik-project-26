@@ -41,6 +41,9 @@ public abstract class GameObject {
             if (obj == this) {
                 continue;
             }
+            if (!obj.hasCollisions()) {
+                continue;
+            }
 
             if (!Utils.isColliding(y, height, obj.getY(), obj.getHeight())) {
                 continue;
@@ -79,6 +82,9 @@ public abstract class GameObject {
         while (objects.hasNext()) {
             GameObject obj = objects.next();
             if (obj == this) {
+                continue;
+            }
+            if (!obj.hasCollisions()) {
                 continue;
             }
 
@@ -124,5 +130,9 @@ public abstract class GameObject {
 
     public float getHeight() {
         return height;
+    }
+
+    public boolean hasCollisions() {
+        return true;
     }
 }

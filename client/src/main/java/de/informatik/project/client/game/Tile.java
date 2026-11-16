@@ -7,30 +7,37 @@ import de.informatik.project.client.Assets;
 import de.informatik.project.client.Consts;
 import de.informatik.project.client.GameScene;
 
-public class Wall extends GameObject {
+public class Tile extends GameObject {
 
-    public enum WallType {
-        MetalCrate("crateMetal.png");
+    public enum TileType {
+        Sand("tileSand1.png", false),
+        MetalCrate("crateMetal.png", true);
 
-        public static WallType[] all() {
-            return new WallType[] { MetalCrate };
+        public static TileType[] all() {
+            return new TileType[] { Sand, MetalCrate };
         }
 
         private String path;
+        private boolean collisions;
 
-        private WallType(String path) {
+        private TileType(String path, boolean collisions) {
             this.path = path;
+            this.collisions = collisions;
         }
 
         public String getPath() {
             return path;
         }
+
+        public boolean hasCollisions() {
+            return this.collisions;
+        }
     }
 
-    private final WallType type;
+    private final TileType type;
 
-    public Wall(WallType type, float x, float y) {
-        super(x, y, Consts.WALL_SIZE, Consts.WALL_SIZE);
+    public Tile(TileType type, float x, float y) {
+        super(x, y, Consts.TILE_SIZE, Consts.TILE_SIZE);
         this.type = type;
     }
 
@@ -44,5 +51,10 @@ public class Wall extends GameObject {
         Image image = assets.wallImages.get(type);
 
         g.drawImage(image, (int) x, (int) y, (int) width, (int) height, null);
+    }
+
+    @Override
+    public boolean hasCollisions() {
+        return type.hasCollisions();
     }
 }
