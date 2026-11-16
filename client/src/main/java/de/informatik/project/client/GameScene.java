@@ -48,7 +48,9 @@ public class GameScene extends Scene implements KeyListener {
             }
         }
 
-        addObject(new Tank(Player.P1));
+        addObject(new Tank(Player.P1, 100, 100));
+
+        addObject(new Tank(Player.P2, 100, 400));
 
         this.lastUpdateMillis = Utils.getTimeMillis();
     }
@@ -107,6 +109,9 @@ public class GameScene extends Scene implements KeyListener {
     private KeyboardInput p1Input = new KeyboardInput(Player.P1, KeyEvent.VK_W, KeyEvent.VK_S, KeyEvent.VK_D,
             KeyEvent.VK_A, KeyEvent.VK_SPACE);
 
+    private KeyboardInput p2Input = new KeyboardInput(Player.P2, KeyEvent.VK_UP, KeyEvent.VK_DOWN, KeyEvent.VK_RIGHT,
+            KeyEvent.VK_LEFT, KeyEvent.VK_CONTROL);
+
     public void keyPressed(KeyEvent event) {
         this.onKeyEvent(event, true);
     }
@@ -122,8 +127,10 @@ public class GameScene extends Scene implements KeyListener {
 
     private void onKeyEvent(KeyEvent event, boolean isDown) {
         p1Input.onKeyEvent(event, isDown);
-
         this.applyInput(p1Input);
+
+        p2Input.onKeyEvent(event, isDown);
+        this.applyInput(p2Input);
     }
 
     private void applyInput(Input input) {

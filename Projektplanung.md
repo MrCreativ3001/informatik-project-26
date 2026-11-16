@@ -86,3 +86,8 @@ Mitglieder:
     - Hintergrund
         - Sand als Tile hinzugefügt
         - Am start wird der Hintergrund generiert
+    - Kugel Kollisionen
+        - Kugeln erkennen nun, wenn sie einen Panzer getroffen haben
+    - Zweiten Spieler hinzugefügt
+        - Neuer Panzer
+        - Eingaben für Sp2

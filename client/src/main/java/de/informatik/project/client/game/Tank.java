@@ -17,8 +17,8 @@ public class Tank extends GameObject {
     private boolean isShooting = false;
     private float shootCooldown = 0.0f;
 
-    public Tank(Player player) {
-        super(200, 200, Consts.TANK_WIDTH, Consts.TANK_HEIGHT);
+    public Tank(Player player, float x, float y) {
+        super(x, y, Consts.TANK_WIDTH, Consts.TANK_HEIGHT);
         this.player = player;
     }
 
