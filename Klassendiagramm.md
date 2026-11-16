@@ -5,6 +5,7 @@ Es zeigt alle Klassen, die es **schon gibt**, und dazu, was sie im **fertigen Sp
 Klassen, die es noch nicht gibt, sind mit `<<neu>>` markiert.
 
 **Ziel des fertigen Spiels:**
+
 - Panzer werden per Tastatur über eine Karte gesteuert (lokal mehrere Spieler an einer Tastatur)
 - Panzer haben Leben und können sich gegenseitig abschießen
 - Ein Leaderboard speichert die besten Spieler
@@ -16,7 +17,7 @@ Klassen, die es noch nicht gibt, sind mit `<<neu>>` markiert.
 ## 1. Substantiv-Verb-Methode
 
 | Substantiv | Verben | Modellierung als |
-|---|---|---|
+| --- | --- | --- |
 | Spiel / Fenster | startet, wechselt Bildschirm | → Klasse `ClientApp` |
 | Bildschirm (Menü, Spiel, Leaderboard) | wird angezeigt, wird beendet | → Klasse `Scene` + Unterklassen |
 | Spieler | hat Farbe, hat Tasten | → Enum `Player` |
@@ -428,7 +429,7 @@ woher die Eingabe kommt. (`Common.test()` ist nur ein Platzhalter und fällt sp�
 ## 5. Übersicht: Was ist da, was fehlt?
 
 | Klasse | Status | Aufgabe (Verantwortlichkeit) | Was noch fehlt |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ClientApp` | vorhanden | Fenster öffnen, Szenen wechseln | `leaderboard` + Getter |
 | `Scene` | vorhanden | Oberklasse aller Bildschirme | – |
 | `MainMenuScene` | vorhanden | Startmenü | Leaderboard-Button, Spieleranzahl |
@@ -460,7 +461,7 @@ woher die Eingabe kommt. (`Common.test()` ist nur ein Platzhalter und fällt sp�
 ## 6. Anwendungsfall: Ein Panzer schießt (Objektspiel)
 
 | Ablauf | Beteiligte Klassen |
-|---|---|
+| --- | --- |
 | Benutzer drückt die Schusstaste | `GameScene` → `KeyboardInput` |
 | `KeyboardInput`: „Panzer, du willst schießen.“ | `KeyboardInput` → `Tank` |
 | `Tank` prüft Cooldown und erzeugt ein Geschoss | `Tank` → `Bullet`, `GameScene.addObject()` |
