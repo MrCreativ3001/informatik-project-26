@@ -28,7 +28,7 @@ public class Bullet extends GameObject {
                 continue;
             }
 
-            tank.damage(this);
+            tank.tryDamage(scene, this, 1.0f);
             scene.removeObject(this);
         }
     }

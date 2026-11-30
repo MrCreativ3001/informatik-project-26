@@ -4,6 +4,8 @@ import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.annotation.Nullable;
+
 import de.informatik.project.client.Assets;
 import de.informatik.project.client.GameScene;
 import de.informatik.project.client.Utils;
@@ -132,6 +134,11 @@ public abstract class GameObject {
         }
 
         return collisions;
+    }
+
+    public boolean tryDamage(GameScene scene, @Nullable GameObject obj, float damage) {
+
+        return false;
     }
 
     public float getX() {

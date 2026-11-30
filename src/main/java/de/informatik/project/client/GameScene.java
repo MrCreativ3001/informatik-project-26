@@ -21,7 +21,7 @@ public class GameScene extends Scene implements KeyListener {
 
     private final ClientApp app;
 
-    private final Dimension size = new Dimension(1280, 720);
+    private final Dimension size = new Dimension(Consts.WINDOW_WIDTH, Consts.WINDOW_HEIGHT);
 
     private final List<GameObject> objects = new ArrayList<>();
     /// Objekte, die am Ende von dem jetzigen Frame hinzugefügt werden
@@ -82,6 +82,10 @@ public class GameScene extends Scene implements KeyListener {
             obj.draw(objectGraphics, this.app.getAssets());
             objectGraphics.dispose();
         });
+    }
+
+    public void onPlayerDied(Tank tank) {
+        // TODO
     }
 
     private long lastUpdateMillis = 0;

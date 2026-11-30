@@ -14,6 +14,10 @@ public class Assets {
     public Image sand;
     public Image explosion;
 
+    public Image heartFull;
+    public Image heartHalf;
+    public Image heartEmpty;
+
     public Map<Player, Image> tankImages = new HashMap<>();
     public Map<Player, Image> bulletImages = new HashMap<>();
     public Map<TileType, Image> wallImages = new HashMap<>();
@@ -38,6 +42,10 @@ public class Assets {
         icon = Utils.loadImage("tank_huge.png");
         sand = Utils.loadImage("tileSand1.png");
         explosion = Utils.loadImage("explosion3.png");
+
+        heartFull = Utils.loadImage("HeartFull.png");
+        heartHalf = Utils.loadImage("HeartHalf.png");
+        heartEmpty = Utils.loadImage("HeartEmpty.png");
 
         loadMultipleImages(tankImages, "tank_", ".png", false);
         loadMultipleImages(bulletImages, "bullet", "2_outline.png", true);

@@ -2,6 +2,8 @@ package de.informatik.project.client.game;
 
 import java.awt.Graphics2D;
 
+import javax.annotation.Nullable;
+
 import de.informatik.project.client.Assets;
 import de.informatik.project.client.Consts;
 import de.informatik.project.client.GameScene;
@@ -17,9 +19,12 @@ public class Tank extends GameObject {
     private boolean isShooting = false;
     private float shootCooldown = 0.0f;
 
+    private float health;
+
     public Tank(Player player, float x, float y) {
         super(x, y, Consts.TANK_WIDTH, Consts.TANK_HEIGHT);
         this.player = player;
+        this.health = Consts.TANK_START_HEALTH;
     }
 
     @Override
@@ -38,6 +43,14 @@ public class Tank extends GameObject {
 
     @Override
     public void draw(Graphics2D g, Assets assets) {
+        Graphics2D tankGraphics = (Graphics2D) g.create();
+        this.drawTank(tankGraphics, assets);
+        tankGraphics.dispose();
+
+        drawHealthBar(g, assets);
+    }
+
+    private void drawTank(Graphics2D g, Assets assets) {
         float widthHalf = getWidth() / 2;
         float heightHalf = getHeight() / 2;
 
@@ -48,6 +61,42 @@ public class Tank extends GameObject {
         g.drawImage(assets.tankImages.get(player), (int) -widthHalf, (int) -heightHalf, (int) getWidth(),
                 (int) getHeight(),
                 null);
+    }
+
+    private void drawHealthBar(Graphics2D g, Assets assets) {
+        int MAX_PLAYERS = 2;
+
+        // Y Position der Herzen
+        float healthbarY = Consts.HEALTHBAR_Y_POSITION_PERCENTAGE * Consts.WINDOW_HEIGHT;
+
+        // Abstand vom Rand der Herzen
+        float healthbarMargin = Consts.HEALTHBAR_MARGIN_PERCENTAGE * Consts.WINDOW_WIDTH;
+        // Abstand zwischen den einzelnen Lebensbalken
+        float healthbarSpacing = Consts.HEALTHBAR_SPACING_PERCENTAGE * Consts.WINDOW_WIDTH;
+        // Breite der ganzen Herzen
+        float healthbarWidth = (Consts.WINDOW_WIDTH - (healthbarMargin * 2) - (healthbarSpacing * (MAX_PLAYERS - 1)))
+                / MAX_PLAYERS;
+
+        int playerNumber = this.player.getIndex();
+
+        // Anfangs X-Position der Herzen
+        float healthbarX = healthbarMargin + ((healthbarWidth + healthbarSpacing) * playerNumber);
+
+        // Breite pro Herz
+        float heartWidth = healthbarWidth / Consts.TANK_START_HEALTH * 2;
+
+        for (int i = 0; i < Consts.TANK_START_HEALTH / 2; i++) {
+            float heartX = healthbarX + (i * heartWidth);
+
+            boolean isHalf = this.health >= ((i + 1) * 2) - 0.5;
+            boolean isFull = this.health >= (i + 1) * 2;
+
+            if (isFull) {
+            } else if (isHalf) {
+
+            }
+            g.drawImage(assets.heartFull, (int) heartX, (int) healthbarY, (int) heartWidth, (int) heartWidth, null);
+        }
     }
 
     public void setShooting(boolean shooting) {
@@ -74,9 +123,15 @@ public class Tank extends GameObject {
         this.shootCooldown = Consts.TANK_SHOOT_COOLDOWN_SECONDS;
     }
 
-    public void damage(Bullet bullet) {
-        System.out.println("Spieler " + getPlayer() + " wurde getroffen");
-        // TODO
+    @Override
+    public boolean tryDamage(GameScene scene, @Nullable GameObject obj, float damage) {
+        this.health -= damage;
+
+        if (this.health <= 0.0) {
+            scene.onPlayerDied(this);
+        }
+
+        return true;
     }
 
     /// Throttle ist ein Wert zwischen -1.0 und 1.0
@@ -91,6 +146,14 @@ public class Tank extends GameObject {
     public void setRotationSpeed(float angleSpeedRadiansPerSecond) {
         this.angleSpeedRadiansPerSecond = angleSpeedRadiansPerSecond;
         System.out.println(this.angleSpeedRadiansPerSecond + " ," + this.angleRadians);
+    }
+
+    public float getHealth() {
+        return health;
+    }
+
+    public void setHealth(float health) {
+        this.health = health;
     }
 
     public Player getPlayer() {
