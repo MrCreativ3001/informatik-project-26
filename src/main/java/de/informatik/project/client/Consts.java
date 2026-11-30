@@ -8,7 +8,7 @@ public class Consts {
     public static final int TANK_HEIGHT = 100;
     public static final float TANK_UNITS_PER_SECOND = 70.0f;
     public static final float TANK_SHOOT_COOLDOWN_SECONDS = 1.0f;
-    public static final int TANK_START_HEALTH = 10;
+    public static final int TANK_START_HEALTH = 4;
 
     public static final float HEALTHBAR_MARGIN_PERCENTAGE = 0.1f;
     public static final float HEALTHBAR_SPACING_PERCENTAGE = 0.2f;

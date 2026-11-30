@@ -130,7 +130,7 @@ public class Tank extends GameObject {
     public boolean tryDamage(GameScene scene, @Nullable GameObject obj, float damage) {
         this.health -= damage;
 
-        if (this.health <= 0.0) {
+        if (!this.isAlive()) {
             scene.onPlayerDied(this);
         }
 
@@ -149,6 +149,10 @@ public class Tank extends GameObject {
     public void setRotationSpeed(float angleSpeedRadiansPerSecond) {
         this.angleSpeedRadiansPerSecond = angleSpeedRadiansPerSecond;
         System.out.println(this.angleSpeedRadiansPerSecond + " ," + this.angleRadians);
+    }
+
+    public boolean isAlive() {
+        return this.health > 0.0f;
     }
 
     public float getHealth() {

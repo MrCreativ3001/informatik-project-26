@@ -48,6 +48,21 @@ public enum Player {
         }
     }
 
+    public String getColorNameGerman() {
+        switch (this) {
+            case P1:
+                return "Dunkel";
+            case P2:
+                return "Grün";
+            case P3:
+                return "Blau";
+            case P4:
+                return "Rot";
+            default:
+                throw new IllegalStateException();
+        }
+    }
+
     public int getIndex() {
         return index;
     }

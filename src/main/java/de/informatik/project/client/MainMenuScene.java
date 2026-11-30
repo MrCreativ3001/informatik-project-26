@@ -1,7 +1,6 @@
 package de.informatik.project.client;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -13,8 +12,6 @@ import de.informatik.project.client.game.Player;
 public class MainMenuScene extends Scene {
 
     private final ClientApp app;
-
-    private final Dimension size = new Dimension(1280, 720);
 
     public MainMenuScene(ClientApp app) {
         this.app = app;
@@ -43,8 +40,8 @@ public class MainMenuScene extends Scene {
         Assets assets = app.getAssets();
 
         // Hintergrund: Sand-Kacheln
-        for (int x = 0; x < size.width; x += Consts.TILE_SIZE) {
-            for (int y = 0; y < size.height; y += Consts.TILE_SIZE) {
+        for (int x = 0; x < Consts.WINDOW_WIDTH; x += Consts.TILE_SIZE) {
+            for (int y = 0; y < Consts.WINDOW_HEIGHT; y += Consts.TILE_SIZE) {
                 g.drawImage(assets.sand, x, y, Consts.TILE_SIZE, Consts.TILE_SIZE, null);
             }
         }
@@ -52,7 +49,7 @@ public class MainMenuScene extends Scene {
         String title = "Tiny Remote Tanks";
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 72));
-        int titleX = (size.width - g.getFontMetrics().stringWidth(title)) / 2; // zentriert
+        int titleX = (Consts.WINDOW_WIDTH - g.getFontMetrics().stringWidth(title)) / 2; // zentriert
         g.setColor(new Color(0, 0, 0, 120));
         g.drawString(title, titleX + 4, 134);
         g.setColor(Color.WHITE);
@@ -68,11 +65,6 @@ public class MainMenuScene extends Scene {
 
     @Override
     public void destroy() {
-    }
-
-    @Override
-    public Dimension getPreferredSize() {
-        return this.size;
     }
 
 }

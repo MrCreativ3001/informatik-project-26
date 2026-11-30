@@ -1,7 +1,6 @@
 package de.informatik.project.client;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
@@ -21,8 +20,6 @@ public class GameScene extends Scene implements KeyListener {
 
     private final ClientApp app;
 
-    private final Dimension size = new Dimension(Consts.WINDOW_WIDTH, Consts.WINDOW_HEIGHT);
-
     private final List<GameObject> objects = new ArrayList<>();
     /// Objekte, die am Ende von dem jetzigen Frame hinzugefügt werden
     /// -> Man darf Listen nicht verändern, während man durch sie durch geht
@@ -40,8 +37,8 @@ public class GameScene extends Scene implements KeyListener {
     private void setup() {
         // Boden:
         // - Wichtig: vor den Panzer hinzufügen, damit sie davor gezeichnet werden
-        int tilesX = (size.width / Consts.TILE_SIZE) + 1;
-        int tilesY = (size.height / Consts.TILE_SIZE) + 1;
+        int tilesX = (Consts.WINDOW_WIDTH / Consts.TILE_SIZE) + 1;
+        int tilesY = (Consts.WINDOW_HEIGHT / Consts.TILE_SIZE) + 1;
         for (int x = 0; x < tilesX; x++) {
             for (int y = 0; y < tilesY; y++) {
                 addObject(new Tile(TileType.Sand, x * Consts.TILE_SIZE, y * Consts.TILE_SIZE));
@@ -84,8 +81,32 @@ public class GameScene extends Scene implements KeyListener {
         });
     }
 
-    public void onPlayerDied(Tank tank) {
-        // TODO
+    public void onPlayerDied(Tank _tank) {
+        // Gucken ob und welcher Spieler noch am Leben ist
+        int alivePlayers = 0;
+        Tank winner = null;
+
+        for (GameObject obj : this.objects) {
+            if (obj instanceof Tank tank) {
+                if (!tank.isAlive()) {
+                    continue;
+                }
+
+                alivePlayers += 1;
+                winner = tank;
+            }
+        }
+        if (alivePlayers > 1) {
+            winner = null;
+        } else if (alivePlayers <= 0) {
+            Utils.logInfo("Kein Spieler mehr am Leben, dies sollte nicht passieren");
+            throw new IllegalStateException();
+        }
+
+        // Falls es nur einen Gewinner gibt, zur Gewinnscene übergehen
+        if (winner != null) {
+            this.app.setScene(new WinScene(winner.getPlayer()));
+        }
     }
 
     private long lastUpdateMillis = 0;
@@ -101,7 +122,7 @@ public class GameScene extends Scene implements KeyListener {
 
         // Hintergrund löschen
         g.setColor(Color.BLACK);
-        g.fillRect(0, 0, (int) this.size.getWidth(), (int) this.size.getHeight());
+        g.fillRect(0, 0, (int) Consts.WINDOW_WIDTH, (int) Consts.WINDOW_HEIGHT);
 
         // Zeichnen
         this.drawObjects((Graphics2D) g);
@@ -150,10 +171,4 @@ public class GameScene extends Scene implements KeyListener {
     @Override
     public void destroy() {
     }
-
-    @Override
-    public Dimension getPreferredSize() {
-        return this.size;
-    }
-
 }

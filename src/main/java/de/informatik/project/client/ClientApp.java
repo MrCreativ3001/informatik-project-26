@@ -6,6 +6,7 @@ package de.informatik.project.client;
 import java.awt.Cursor;
 
 import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
 public class ClientApp {
     public static void main(String[] args) {
@@ -42,17 +43,20 @@ public class ClientApp {
     }
 
     public void setScene(Scene scene) {
-        if (this.scene != null) {
-            frame.remove(this.scene);
-            this.scene.destroy();
-        }
-        Utils.logInfo("Ändere Scene zu " + scene.getClass().getName());
+        SwingUtilities.invokeLater(() -> {
+            Utils.logInfo("Ändere Scene zu " + scene.getClass().getName());
 
-        this.scene = scene;
-        frame.add(scene);
+            if (this.scene != null) {
+                frame.remove(this.scene);
+                this.scene.destroy();
+            }
 
-        frame.pack();
-        this.scene.requestFocusInWindow();
+            this.scene = scene;
+            frame.add(scene);
+
+            frame.pack();
+            this.scene.requestFocusInWindow();
+        });
     }
 
     public Assets getAssets() {
