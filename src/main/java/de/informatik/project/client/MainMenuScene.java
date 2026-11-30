@@ -8,7 +8,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 
-import javax.swing.JButton;
+import de.informatik.project.client.game.Player;
 
 public class MainMenuScene extends Scene {
 
@@ -19,12 +19,12 @@ public class MainMenuScene extends Scene {
     public MainMenuScene(ClientApp app) {
         this.app = app;
 
-        // Kein Layout-Manager -> wir legen die Position vom Knopf selbst fest
+        // knopf position
         this.setLayout(null);
 
-        JButton startButton = new JButton("Start");
-        startButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 28));
-        startButton.setBounds(520, 560, 240, 70); // x, y, Breite, Höhe
+        Assets assets = app.getAssets();
+        StartButton startButton = new StartButton(assets.bulletImages.get(Player.P4), assets.explosion);
+        startButton.setBounds(500, 550, 280, 80); // x, y, Breite, Höhe
         startButton.addActionListener(this::onStart);
         this.add(startButton);
     }
@@ -49,7 +49,6 @@ public class MainMenuScene extends Scene {
             }
         }
 
-        // Überschrift: erst ein grauer Schatten, dann der weiße Text leicht versetzt darüber
         String title = "Tiny Remote Tanks";
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 72));
@@ -59,14 +58,11 @@ public class MainMenuScene extends Scene {
         g.setColor(Color.WHITE);
         g.drawString(title, titleX, 130);
 
-        // Panzer: Im Bild zeigen die Rohre nach unten.
-        // Wir drehen um -90° (um die Mitte vom Panzer), damit sie nach rechts zeigen,
-        // zeichnen den Panzer und drehen danach wieder zurück.
         g.rotate(-Math.PI / 2, 560, 350);
         g.drawImage(assets.icon, 467, 236, 186, 228, null);
         g.rotate(Math.PI / 2, 560, 350);
 
-        // Explosion direkt vor den Rohren
+        // explosion
         g.drawImage(assets.explosion, 664, 250, 200, 200, null);
     }
 
