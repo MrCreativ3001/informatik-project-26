@@ -17,8 +17,8 @@ public class StartButton extends JButton {
     private final Image bullet;
     private final Image explosion;
 
-    public StartButton(Image bullet, Image explosion) {
-        super("FIRE");
+    public StartButton(String text, Image bullet, Image explosion) {
+        super(text);
         this.bullet = bullet;
         this.explosion = explosion;
 
@@ -54,13 +54,18 @@ public class StartButton extends JButton {
         g.setStroke(new BasicStroke(3));
         g.drawRoundRect(2, 2, w - 4, h - 4, 24, 24);
 
-        int bulletX = 38;
-        int bulletY = h / 2;
-        g.rotate(Math.PI / 2, bulletX, bulletY);
-        g.drawImage(bullet, bulletX - 15, bulletY - 20, 30, 40, null);
-        g.rotate(-Math.PI / 2, bulletX, bulletY);
+        // kugel und explosion nur, wenn bilder übergeben wurden
+        if (bullet != null) {
+            int bulletX = 38;
+            int bulletY = h / 2;
+            g.rotate(Math.PI / 2, bulletX, bulletY);
+            g.drawImage(bullet, bulletX - 15, bulletY - 20, 30, 40, null);
+            g.rotate(-Math.PI / 2, bulletX, bulletY);
+        }
 
-        g.drawImage(explosion, w - 70, h / 2 - 28, 56, 56, null);
+        if (explosion != null) {
+            g.drawImage(explosion, w - 70, h / 2 - 28, 56, 56, null);
+        }
 
         int textX = (w - g.getFontMetrics().stringWidth(getText())) / 2;
         int textY = h / 2 + g.getFontMetrics().getAscent() / 2 - 4;

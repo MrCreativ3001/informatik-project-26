@@ -20,7 +20,7 @@ public class MainMenuScene extends Scene {
         this.setLayout(null);
 
         Assets assets = app.getAssets();
-        StartButton startButton = new StartButton(assets.bulletImages.get(Player.P4), assets.explosion);
+        StartButton startButton = new StartButton("FIRE", assets.bulletImages.get(Player.P4), assets.explosion);
         startButton.setBounds(500, 550, 280, 80); // x, y, Breite, Höhe
         startButton.addActionListener(this::onStart);
         this.add(startButton);

@@ -105,7 +105,7 @@ public class GameScene extends Scene implements KeyListener {
 
         // Falls es nur einen Gewinner gibt, zur Gewinnscene übergehen
         if (winner != null) {
-            this.app.setScene(new WinScene(winner.getPlayer()));
+            this.app.setScene(new WinScene(this.app, winner.getPlayer()));
         }
     }
 

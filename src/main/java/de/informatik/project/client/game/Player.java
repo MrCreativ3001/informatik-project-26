@@ -51,7 +51,7 @@ public enum Player {
     public String getColorNameGerman() {
         switch (this) {
             case P1:
-                return "Dunkel";
+                return "Schwarz";
             case P2:
                 return "Grün";
             case P3:
