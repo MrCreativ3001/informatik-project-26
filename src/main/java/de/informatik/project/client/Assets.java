@@ -11,6 +11,8 @@ import de.informatik.project.client.game.Tile.TileType;
 public class Assets {
 
     public Image icon;
+    public Image sand;
+    public Image explosion;
 
     public Map<Player, Image> tankImages = new HashMap<>();
     public Map<Player, Image> bulletImages = new HashMap<>();
@@ -34,6 +36,8 @@ public class Assets {
 
     public Assets() throws IOException {
         icon = Utils.loadImage("tank_huge.png");
+        sand = Utils.loadImage("tileSand1.png");
+        explosion = Utils.loadImage("explosion3.png");
 
         loadMultipleImages(tankImages, "tank_", ".png", false);
         loadMultipleImages(bulletImages, "bullet", "2_outline.png", true);
