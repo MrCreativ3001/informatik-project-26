@@ -88,14 +88,17 @@ public class Tank extends GameObject {
         for (int i = 0; i < Consts.TANK_START_HEALTH / 2; i++) {
             float heartX = healthbarX + (i * heartWidth);
 
-            boolean isHalf = this.health >= ((i + 1) * 2) - 0.5;
+            boolean isHalf = this.health >= ((i + 1) * 2) - 1;
             boolean isFull = this.health >= (i + 1) * 2;
 
             if (isFull) {
+                g.drawImage(assets.heartFull, (int) heartX, (int) healthbarY, (int) heartWidth, (int) heartWidth, null);
             } else if (isHalf) {
-
+                g.drawImage(assets.heartHalf, (int) heartX, (int) healthbarY, (int) heartWidth, (int) heartWidth, null);
+            } else {
+                g.drawImage(assets.heartEmpty, (int) heartX, (int) healthbarY, (int) heartWidth, (int) heartWidth,
+                        null);
             }
-            g.drawImage(assets.heartFull, (int) heartX, (int) healthbarY, (int) heartWidth, (int) heartWidth, null);
         }
     }
 
