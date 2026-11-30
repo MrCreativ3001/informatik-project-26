@@ -15,6 +15,7 @@ public interface Input {
         private static final int TURN_CLOCKWISE_INDEX = 2;
         private static final int TURN_COUNTER_CLOCKWISE_INDEX = 3;
         private static final int SHOOTING_INDEX = 4;
+        private static final int SECOND_SHOOTING_INDEX = 5;
 
         private final Player player;
 
@@ -24,10 +25,18 @@ public interface Input {
         public KeyboardInput(Player player, int forwardKey, int backwardKey, int turnClockwiseKey,
                 int turnCounterClockwiseKey,
                 int shootKey) {
+            // Nur eine Schuss-Taste -> sie wird einfach für beide Schuss-Plätze benutzt
+            this(player, forwardKey, backwardKey, turnClockwiseKey, turnCounterClockwiseKey, shootKey, shootKey);
+        }
+
+        public KeyboardInput(Player player, int forwardKey, int backwardKey, int turnClockwiseKey,
+                int turnCounterClockwiseKey,
+                int shootKey, int secondShootKey) {
             this.player = player;
 
-            keys = new int[] { forwardKey, backwardKey, turnClockwiseKey, turnCounterClockwiseKey, shootKey };
-            keyStates = new boolean[5];
+            keys = new int[] { forwardKey, backwardKey, turnClockwiseKey, turnCounterClockwiseKey, shootKey,
+                    secondShootKey };
+            keyStates = new boolean[6];
 
             assert keys.length == keyStates.length;
         }
@@ -65,7 +74,7 @@ public interface Input {
             tank.setRotationSpeed(turnDirection * Consts.KEYBOARD_TURN_SPEED_RADIANS_PER_SECOND);
 
             // Set shooting
-            tank.setShooting(keyStates[SHOOTING_INDEX]);
+            tank.setShooting(keyStates[SHOOTING_INDEX] || keyStates[SECOND_SHOOTING_INDEX]);
         }
 
         @Override
