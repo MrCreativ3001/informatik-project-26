@@ -135,7 +135,7 @@ public class GameScene extends Scene implements KeyListener {
             KeyEvent.VK_A, KeyEvent.VK_SPACE);
 
     private KeyboardInput p2Input = new KeyboardInput(Player.P2, KeyEvent.VK_UP, KeyEvent.VK_DOWN, KeyEvent.VK_RIGHT,
-            KeyEvent.VK_LEFT, KeyEvent.VK_CONTROL);
+            KeyEvent.VK_LEFT, KeyEvent.VK_CONTROL, KeyEvent.VK_ALT);
 
     public void keyPressed(KeyEvent event) {
         this.onKeyEvent(event, true);
@@ -151,6 +151,11 @@ public class GameScene extends Scene implements KeyListener {
     }
 
     private void onKeyEvent(KeyEvent event, boolean isDown) {
+        // Nur die rechte Option-Taste soll zählen, die linke wird ignoriert
+        if (event.getKeyCode() == KeyEvent.VK_ALT && event.getKeyLocation() == KeyEvent.KEY_LOCATION_LEFT) {
+            return;
+        }
+
         p1Input.onKeyEvent(event, isDown);
         this.applyInput(p1Input);
 
