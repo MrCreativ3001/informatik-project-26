@@ -12,7 +12,7 @@
 
 ## Übersicht
 
-Die grundliegende Idee war ein, für unsere Halbjahresleistung im Informatikunterricht, simples und lustiges Multiplayergame zu erstellen. Basis hierfür ist Java um den Hauptteil des Spieles umzusetzten. Die "Remotes" werden dann über einen kleinen Webserver realisiert.
+Die grundliegende Idee war ein, für unsere Halbjahresleistung im Informatikunterricht, simples und lustiges Multiplayergame zu erstellen. Basis hierfür ist Java um den Hauptteil des Spieles umzusetzten.
 
 ## Screenshots
 
@@ -30,8 +30,6 @@ Die grundliegende Idee war ein, für unsere Halbjahresleistung im Informatikunte
 | Nach links drehen | `A` | `←` |
 | Nach rechts drehen | `D` | `→` |
 | Schießen | `Leertaste` | `Strg` / rechte `Option` (Mac) |
-
-Jeder Panzer hat **2 Herzen** (4 Treffer). Wer zuletzt noch fährt, gewinnt.
 
 ## Starten
 
