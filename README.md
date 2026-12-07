@@ -6,7 +6,7 @@
 ![Gradle](https://img.shields.io/badge/Build-Gradle-02303A?logo=gradle&logoColor=white)
 ![Spieler](https://img.shields.io/badge/Spieler-2-2ecc71)
 
-![Hauptmenü](docs/screenshots/hauptmenu.png)
+![Hauptmenü mit Steuerungsübersicht](docs/screenshots/hauptmenu.png)
 
 ---
 
@@ -22,6 +22,8 @@ Die grundliegende Idee war ein, für unsere Halbjahresleistung im Informatikunte
 | Zwei Panzer, Kugeln und Lebensanzeige | Der letzte Panzer gewinnt die Runde |
 
 ## Steuerung
+
+Die Tastenbelegung wird auch direkt im Hauptmenü neben dem Panzer angezeigt.
 
 | Aktion | Spieler 1 (Schwarz) | Spieler 2 (Grün) |
 | --- | :---: | :---: |
