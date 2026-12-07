@@ -4,6 +4,7 @@
 package de.informatik.project.client;
 
 import java.awt.Cursor;
+import java.awt.Taskbar;
 
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
@@ -30,6 +31,11 @@ public class ClientApp {
         frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setIconImage(assets.icon);
+
+        // Icon im Dock (macOS), setIconImage reicht dort nicht
+        if (Taskbar.isTaskbarSupported() && Taskbar.getTaskbar().isSupported(Taskbar.Feature.ICON_IMAGE)) {
+            Taskbar.getTaskbar().setIconImage(assets.icon);
+        }
 
         frame.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
 
