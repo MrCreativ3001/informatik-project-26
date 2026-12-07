@@ -18,6 +18,9 @@ public class Consts {
     public static final int BULLET_HEIGHT = 20;
     public static final float BULLET_UNITS_PER_SECOND = 440.0f;
 
+    public static final int EXPLOSION_SIZE = 50;
+    public static final float EXPLOSION_DURATION_SECONDS = 0.3f;
+
     public static final int TILE_SIZE = 100;
 
     public static final float KEYBOARD_TURN_SPEED_RADIANS_PER_SECOND = (float) Math.PI;

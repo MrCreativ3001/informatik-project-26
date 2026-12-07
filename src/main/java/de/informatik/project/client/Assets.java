@@ -13,6 +13,7 @@ public class Assets {
     public Image icon;
     public Image sand;
     public Image explosion;
+    public Image[] explosionFrames = new Image[5];
 
     public Image heartFull;
     public Image heartHalf;
@@ -42,6 +43,9 @@ public class Assets {
         icon = Utils.loadImage("tank_huge.png");
         sand = Utils.loadImage("tileSand1.png");
         explosion = Utils.loadImage("explosion3.png");
+        for (int i = 0; i < explosionFrames.length; i++) {
+            explosionFrames[i] = Utils.loadImage("explosion" + (i + 1) + ".png");
+        }
 
         heartFull = Utils.loadImage("HeartFull.png");
         heartHalf = Utils.loadImage("HeartHalf.png");

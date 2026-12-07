@@ -29,13 +29,21 @@ public class Bullet extends GameObject {
             }
 
             tank.tryDamage(scene, this, 1.0f);
-            scene.removeObject(this);
+            explode(scene);
+            return;
         }
         for (Tile tile : allCollisionsWith(scene, Tile.class)) {
             if (tile.hasCollisions()) {
-                scene.removeObject(this);
+                explode(scene);
+                return;
             }
         }
+    }
+
+    /// Kugel entfernen und an ihrer Stelle eine Explosion zeigen
+    private void explode(GameScene scene) {
+        scene.removeObject(this);
+        scene.addObject(new Explosion(x + width / 2, y + height / 2));
     }
 
     @Override
