@@ -62,7 +62,8 @@ src/main/resources/       # Sprites (Panzer, Kugeln, Explosionen, Herzen, …)
 ## Dokumentation
 
 - [Projektplanung](Projektplanung.md)
-- [Klassendiagramm](Klassendiagramm.md)
+- [Klassendiagramm (erster Entwurf)](Klassendiagramm.md)
+- [Klassendiagramm (aktueller Stand)](Klassendiagramm-aktuell.md)
 - [JSON Pakete](jsonPakete.md) – Kommunikation zwischen Client und Server
 
 ---
