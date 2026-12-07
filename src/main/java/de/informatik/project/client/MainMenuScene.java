@@ -1,5 +1,6 @@
 package de.informatik.project.client;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
@@ -46,21 +47,72 @@ public class MainMenuScene extends Scene {
             }
         }
 
-        String title = "Tiny Remote Tanks";
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 72));
-        int titleX = (Consts.WINDOW_WIDTH - g.getFontMetrics().stringWidth(title)) / 2; // zentriert
+        drawCentered(g, "Tiny Remote Tanks", Consts.WINDOW_WIDTH / 2, 130);
+
+        // Panzer mit Explosion (links)
+        g.rotate(-Math.PI / 2, 290, 350);
+        g.drawImage(assets.icon, 197, 236, 186, 228, null);
+        g.rotate(Math.PI / 2, 290, 350);
+        g.drawImage(assets.explosion, 394, 250, 200, 200, null);
+
+        // Steuerung (rechts)
+        drawControls(g, 680, 185, 530, 335);
+    }
+
+    private static final String[][] CONTROLS = {
+            { "Vorwärts", "W", "\u2191" },
+            { "Rückwärts", "S", "\u2193" },
+            { "Links drehen", "A", "\u2190" },
+            { "Rechts drehen", "D", "\u2192" },
+            { "Schießen", "Leertaste", "Strg / R-Opt" },
+    };
+
+    private void drawControls(Graphics2D g, int x, int y, int width, int height) {
+        // Hintergrund-Feld
+        g.setColor(new Color(0, 0, 0, 110));
+        g.fillRoundRect(x, y, width, height, 30, 30);
+        g.setColor(new Color(255, 255, 255, 160));
+        g.setStroke(new BasicStroke(3));
+        g.drawRoundRect(x, y, width, height, 30, 30);
+
+        int col2 = x + 285; // Spieler 1 (zentriert)
+        int col3 = x + 435; // Spieler 2 (zentriert)
+
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 36));
+        drawCentered(g, "Steuerung", x + width / 2, y + 50);
+
+        // Spaltenköpfe
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 22));
+        drawCentered(g, "Spieler 1", col2, y + 95);
+        drawCentered(g, "Spieler 2", col3, y + 95);
+
+        g.setColor(new Color(255, 255, 255, 120));
+        g.drawLine(x + 20, y + 110, x + width - 20, y + 110);
+
+        // Zeilen
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+        int rowY = y + 145;
+        for (String[] row : CONTROLS) {
+            drawShadowed(g, row[0], x + 25, rowY);
+            drawCentered(g, row[1], col2, rowY);
+            drawCentered(g, row[2], col3, rowY);
+            rowY += 40;
+        }
+    }
+
+    private void drawCentered(Graphics2D g, String text, int centerX, int y) {
+        drawShadowed(g, text, centerX - g.getFontMetrics().stringWidth(text) / 2, y);
+    }
+
+    // Weißer Text mit Schatten, der Schatten wächst mit der Schriftgröße
+    private void drawShadowed(Graphics2D g, String text, int x, int y) {
+        int shadow = Math.max(2, g.getFont().getSize() / 18);
         g.setColor(new Color(0, 0, 0, 120));
-        g.drawString(title, titleX + 4, 134);
+        g.drawString(text, x + shadow, y + shadow);
         g.setColor(Color.WHITE);
-        g.drawString(title, titleX, 130);
-
-        g.rotate(-Math.PI / 2, 560, 350);
-        g.drawImage(assets.icon, 467, 236, 186, 228, null);
-        g.rotate(Math.PI / 2, 560, 350);
-
-        // explosion
-        g.drawImage(assets.explosion, 664, 250, 200, 200, null);
+        g.drawString(text, x, y);
     }
 
     @Override
