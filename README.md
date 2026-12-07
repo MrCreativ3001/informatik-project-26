@@ -19,7 +19,7 @@ Die grundliegende Idee war ein, für unsere Halbjahresleistung im Informatikunte
 | Im Spiel | Gewinner |
 | :---: | :---: |
 | ![Zwei Panzer im Gefecht](docs/screenshots/spiel.png) | ![Gewinnerbildschirm](docs/screenshots/gewinner.png) |
-| Zwei Panzer, Kugeln und Lebensanzeige | Der letzte Panzer gewinnt die Runde |
+| Zwei Panzer, Kugeln, Wände und Herzen als Lebensanzeige | Der letzte Panzer gewinnt die Runde |
 
 ## Steuerung
 
