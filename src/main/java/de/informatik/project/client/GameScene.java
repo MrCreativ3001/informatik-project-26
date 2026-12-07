@@ -42,12 +42,28 @@ public class GameScene extends Scene implements KeyListener {
         int tilesY = (Consts.WINDOW_HEIGHT / Consts.TILE_SIZE) + 1;
         for (int x = 0; x < tilesX; x++) {
             for (int y = 0; y < tilesY; y++) {
-                addObject(new Tile(TileType.Sand, x * Consts.TILE_SIZE, y * Consts.TILE_SIZE));
+                addTile(TileType.Sand, x, y);
             }
         }
 
-        Tank t1 = new Tank(Player.P1, 100, 100);
-        Tank t2 = new Tank(Player.P2, 100, 400);
+        // Wände
+        addTile(TileType.MetalCrate, 5, 2);
+        addTile(TileType.MetalCrate, 5, 3);
+        addTile(TileType.MetalCrate, 5, 4);
+        addTile(TileType.MetalCrate, 6, 2);
+        addTile(TileType.MetalCrate, 6, 3);
+        addTile(TileType.MetalCrate, 6, 4);
+
+        // Panzer erstellen
+        Tank t1 = new Tank(Player.P1,
+                100 + Consts.TANK_WIDTH,
+                100 + Consts.TANK_HEIGHT);
+        Tank t2 = new Tank(Player.P2,
+                Consts.WINDOW_WIDTH - (Consts.TANK_WIDTH * 2) - 100,
+                Consts.WINDOW_HEIGHT - (Consts.TANK_HEIGHT * 2) - 100);
+
+        t1.setRotation(0);
+        t2.setRotation((float) (Math.PI));
 
         // Herzen hinzufügen
         addObject(new Hearts(t1));
@@ -58,6 +74,10 @@ public class GameScene extends Scene implements KeyListener {
         addObject(t2);
 
         this.lastUpdateMillis = Utils.getTimeMillis();
+    }
+
+    private void addTile(TileType type, int x, int y) {
+        addObject(new Tile(type, x * Consts.TILE_SIZE, y * Consts.TILE_SIZE));
     }
 
     private void updateObjects(float deltaSeconds) {

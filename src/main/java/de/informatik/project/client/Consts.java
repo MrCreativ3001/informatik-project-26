@@ -16,7 +16,7 @@ public class Consts {
 
     public static final int BULLET_WIDTH = 20;
     public static final int BULLET_HEIGHT = 20;
-    public static final float BULLET_UNITS_PER_SECOND = 220.0f;
+    public static final float BULLET_UNITS_PER_SECOND = 440.0f;
 
     public static final int TILE_SIZE = 100;
 

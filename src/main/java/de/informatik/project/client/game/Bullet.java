@@ -31,6 +31,11 @@ public class Bullet extends GameObject {
             tank.tryDamage(scene, this, 1.0f);
             scene.removeObject(this);
         }
+        for (Tile tile : allCollisionsWith(scene, Tile.class)) {
+            if (tile.hasCollisions()) {
+                scene.removeObject(this);
+            }
+        }
     }
 
     @Override
