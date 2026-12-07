@@ -1,15 +1,19 @@
 package de.informatik.project.client;
 
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 
 import de.informatik.project.client.game.GameObject;
 import de.informatik.project.client.game.Hearts;
+import de.informatik.project.client.game.HomeButton;
 import de.informatik.project.client.game.Input;
 import de.informatik.project.client.game.Input.KeyboardInput;
 import de.informatik.project.client.game.Player;
@@ -27,12 +31,55 @@ public class GameScene extends Scene implements KeyListener {
     private final List<GameObject> newObjects = new ArrayList<>();
     private final List<GameObject> removedObjects = new ArrayList<>();
 
+    private final HomeButton homeButton = new HomeButton(20, 20, 64);
+
     public GameScene(ClientApp app) {
         this.app = app;
 
         this.setup();
 
         this.addKeyListener(this);
+
+        // Maus für den Home-Knopf
+        MouseAdapter mouse = new MouseAdapter() {
+            @Override
+            public void mouseMoved(MouseEvent e) {
+                onMouseMoved(e);
+            }
+
+            @Override
+            public void mouseDragged(MouseEvent e) {
+                onMouseMoved(e);
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+                homeButton.setPressed(homeButton.contains(e.getX(), e.getY()));
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                boolean clicked = homeButton.isPressed() && homeButton.contains(e.getX(), e.getY());
+                homeButton.setPressed(false);
+                if (clicked) {
+                    onHome();
+                }
+            }
+        };
+        this.addMouseListener(mouse);
+        this.addMouseMotionListener(mouse);
+    }
+
+    private void onMouseMoved(MouseEvent e) {
+        boolean hovered = homeButton.contains(e.getX(), e.getY());
+        homeButton.setHovered(hovered);
+        this.setCursor(new Cursor(hovered ? Cursor.HAND_CURSOR : Cursor.CROSSHAIR_CURSOR));
+    }
+
+    private void onHome() {
+        Utils.logInfo("Home gedrückt");
+
+        app.setScene(new MainMenuScene(app));
     }
 
     private void setup() {
@@ -53,6 +100,9 @@ public class GameScene extends Scene implements KeyListener {
         addTile(TileType.MetalCrate, 6, 2);
         addTile(TileType.MetalCrate, 6, 3);
         addTile(TileType.MetalCrate, 6, 4);
+
+        // Home-Knopf: nach dem Boden, aber vor den Panzern -> Panzer fahren darüber
+        addObject(homeButton);
 
         // Panzer erstellen
         Tank t1 = new Tank(Player.P1,
