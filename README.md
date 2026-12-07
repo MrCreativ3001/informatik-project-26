@@ -19,7 +19,7 @@ Die grundliegende Idee war ein, für unsere Halbjahresleistung im Informatikunte
 | Im Spiel | Gewinner |
 | :---: | :---: |
 | ![Zwei Panzer im Gefecht](docs/screenshots/spiel.png) | ![Gewinnerbildschirm](docs/screenshots/gewinner.png) |
-| Zwei Panzer, Kugeln, Wände und Herzen als Lebensanzeige | Der letzte Panzer gewinnt die Runde |
+| Panzer, Wände, Einschläge und Herzen als Lebensanzeige | Der letzte Panzer gewinnt die Runde |
 
 ## Steuerung
 
@@ -32,6 +32,8 @@ Die Tastenbelegung wird auch direkt im Hauptmenü neben dem Panzer angezeigt.
 | Nach links drehen | `A` | `←` |
 | Nach rechts drehen | `D` | `→` |
 | Schießen | `Leertaste` | `Strg` / rechte `Option` (Mac) |
+
+Mit dem Home-Knopf oben links im Spiel kommt man jederzeit zurück ins Hauptmenü.
 
 ## Starten
 
@@ -53,7 +55,7 @@ src/main/java/de/informatik/project/client/
 ├── MainMenuScene.java    # Hauptmenü
 ├── GameScene.java        # Spiellogik & Eingabe
 ├── WinScene.java         # Gewinnerbildschirm
-└── game/                 # Panzer, Kugeln, Kacheln, Input
+└── game/                 # Panzer, Kugeln, Explosionen, Kacheln, Herzen, Home-Knopf, Input
 src/main/resources/       # Sprites (Panzer, Kugeln, Explosionen, Herzen, …)
 ```
 
