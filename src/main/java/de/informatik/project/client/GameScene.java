@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import de.informatik.project.client.game.GameObject;
+import de.informatik.project.client.game.Hearts;
 import de.informatik.project.client.game.Input;
 import de.informatik.project.client.game.Input.KeyboardInput;
 import de.informatik.project.client.game.Player;
@@ -45,9 +46,16 @@ public class GameScene extends Scene implements KeyListener {
             }
         }
 
-        addObject(new Tank(Player.P1, 100, 100));
+        Tank t1 = new Tank(Player.P1, 100, 100);
+        Tank t2 = new Tank(Player.P2, 100, 400);
 
-        addObject(new Tank(Player.P2, 100, 400));
+        // Herzen hinzufügen
+        addObject(new Hearts(t1));
+        addObject(new Hearts(t2));
+
+        // Panzer hinzufügen
+        addObject(t1);
+        addObject(t2);
 
         this.lastUpdateMillis = Utils.getTimeMillis();
     }
