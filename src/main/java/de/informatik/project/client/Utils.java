@@ -37,7 +37,7 @@ public class Utils {
     }
 
     public static void logDebug(String text) {
-        System.out.println(text);
+        // System.out.println(text);
     }
 
     public static long getTimeMillis() {
