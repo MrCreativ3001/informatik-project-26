@@ -101,7 +101,6 @@ public class Tank extends GameObject {
 
     public void setRotationSpeed(float angleSpeedRadiansPerSecond) {
         this.angleSpeedRadiansPerSecond = angleSpeedRadiansPerSecond;
-        System.out.println(this.angleSpeedRadiansPerSecond + " ," + this.angleRadians);
     }
 
     public boolean isAlive() {
