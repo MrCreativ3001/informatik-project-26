@@ -8,4 +8,9 @@
  * This project uses @Incubating APIs which are subject to change.
  */
 
+plugins {
+    // Laedt automatisch ein passendes JDK (hier 21) herunter, falls es lokal fehlt
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+}
+
 rootProject.name = "informatik-project-26"

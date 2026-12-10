@@ -10,6 +10,8 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
+    // Fat-JAR mit allen Dependencies
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 repositories {
@@ -22,10 +24,25 @@ dependencies {
     implementation("com.google.guava:guava:32.1.3-jre")
 }
 
+java {
+    toolchain {
+        // Kompilieren mit Java 21 (Math.clamp in Tank.java braucht Java 21+)
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+// Quellcode enthaelt Umlaute -> UTF-8 explizit setzen (Windows nutzt sonst Cp1252)
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+}
+tasks.withType<Javadoc>().configureEach {
+    options.encoding = "UTF-8"
+}
+
 testing {
     suites {
         // Configure the built-in test suite
-        val test by getting(JvmTestSuite::class) {
+        getByName<JvmTestSuite>("test") {
             // Use JUnit4 test framework
             useJUnit("4.13.2")
         }
@@ -35,4 +52,139 @@ testing {
 application {
     // Define the main class for the application.
     mainClass.set("de.informatik.project.client.ClientApp")
+}
+
+tasks.shadowJar {
+    archiveClassifier = "all"
+    mergeServiceFiles()
+    manifest {
+        attributes["Main-Class"] = application.mainClass
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Abgabe: ./gradlew abgabe  ->  build/abgabe/  und  build/Abgabe_<Projektname>.zip
+// ---------------------------------------------------------------------------
+
+val projektName = rootProject.name
+
+// Erzeugt start.bat (CRLF), start.command und README.txt
+val abgabeSkripte = tasks.register("abgabeSkripte") {
+    group = "abgabe"
+    description = "Erzeugt Startskripte und README fuer die Abgabe."
+
+    val outDir = layout.buildDirectory.dir("tmp/abgabe-skripte")
+    inputs.property("projektName", projektName)
+    outputs.dir(outDir)
+
+    doLast {
+        val dir = outDir.get().asFile
+        dir.mkdirs()
+
+        fun crlf(vararg lines: String) = lines.joinToString("\r\n", postfix = "\r\n")
+        fun lf(vararg lines: String) = lines.joinToString("\n", postfix = "\n")
+
+        dir.resolve("start.bat").writeText(
+            crlf(
+                "@echo off",
+                "cd /d \"%~dp0\"",
+                "java -jar $projektName.jar",
+                "pause",
+            ),
+            Charsets.US_ASCII,
+        )
+
+        dir.resolve("start.command").writeText(
+            lf(
+                "#!/bin/sh",
+                "cd \"$(dirname \"$0\")\"",
+                "java -jar $projektName.jar",
+                "printf 'Druecke Enter zum Beenden...'",
+                "read _",
+            ),
+            Charsets.UTF_8,
+        )
+
+        dir.resolve("README.txt").writeText(
+            crlf(
+                "Tiny Remote Tanks",
+                "=================",
+                "",
+                "Ein kleines Panzer-Spiel fuer 2 Spieler an einer Tastatur (Java Swing).",
+                "Informatikprojekt 26.",
+                "",
+                "Voraussetzung",
+                "-------------",
+                "Java 21 oder neuer muss installiert sein (pruefen mit: java -version).",
+                "",
+                "Starten",
+                "-------",
+                "Windows: Doppelklick auf start.bat",
+                "macOS:   Doppelklick auf start.command",
+                "Alternativ: java -jar $projektName.jar",
+                "",
+                "Steuerung",
+                "---------",
+                "                 Spieler 1 (Schwarz)   Spieler 2 (Gruen)",
+                "Vorwaerts        W                     Pfeil hoch",
+                "Rueckwaerts      S                     Pfeil runter",
+                "Links drehen     A                     Pfeil links",
+                "Rechts drehen    D                     Pfeil rechts",
+                "Schiessen        Leertaste             Strg",
+                "",
+                "Mit dem Home-Knopf oben links kommt man zurueck ins Hauptmenue.",
+                "",
+                "Inhalt",
+                "------",
+                "$projektName.jar   ausfuehrbares Programm",
+                "quellcode/         kompletter Quellcode (Gradle-Projekt)",
+                "                   bauen/starten mit: gradlew.bat run",
+            ),
+            Charsets.US_ASCII,
+        )
+    }
+}
+
+// Baut den Ordner build/abgabe/
+val abgabeOrdner = tasks.register<Sync>("abgabeOrdner") {
+    group = "abgabe"
+    description = "Stellt den Abgabe-Ordner build/abgabe/ zusammen."
+
+    into(layout.buildDirectory.dir("abgabe"))
+    includeEmptyDirs = false
+
+    from(tasks.shadowJar) {
+        rename { "$projektName.jar" }
+    }
+    from(abgabeSkripte) {
+        filePermissions { unix("rw-r--r--") }
+        filesMatching("start.command") {
+            permissions { unix("rwxr-xr-x") }
+        }
+    }
+    from(layout.projectDirectory) {
+        into("quellcode")
+        exclude(
+            "**/build/**", "**/.gradle/**", "**/.idea/**", "**/out/**", "**/.DS_Store",
+            // zusaetzlich: Git-Verlauf, VS-Code-Kompilate, leere Altordner
+            ".git/**", "bin/**", "client/**", "common/**", "server/**",
+            ".kotlin/**", "**/*.iml",
+        )
+        filesMatching("gradlew") {
+            permissions { unix("rwxr-xr-x") }
+        }
+    }
+}
+
+// Packt build/abgabe/ nach build/Abgabe_<Projektname>.zip
+tasks.register<Zip>("abgabe") {
+    group = "abgabe"
+    description = "Erzeugt Fat-JAR, Abgabe-Ordner und build/Abgabe_<Projektname>.zip."
+
+    // Ausfuehrungsrechte (start.command, gradlew) im ZIP beibehalten
+    useFileSystemPermissions()
+    from(abgabeOrdner)
+    into("Abgabe_$projektName")
+    archiveFileName = "Abgabe_$projektName.zip"
+    destinationDirectory = layout.buildDirectory
 }
