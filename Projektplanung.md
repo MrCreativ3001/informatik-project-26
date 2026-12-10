@@ -1,11 +1,5 @@
 # Projektplanung
 
-Mitglieder:
-
-- Tim
-- Henry
-- Jan
-
 ## Vorgehensweise
 
 1. Einrichten der Programierumgebung (Vscode & Github)
@@ -45,21 +39,14 @@ Mitglieder:
 
 - 2.11.26
     - Rotierender Panzer
-        - Tim
-        - Jan
     - Allgemeine Übersicht über unser Projekt
-        - Henry
     - Erste Beispiele für die Lehrkrafts
 
 - 09.11.26
     - Erste Tastensteuerung für die Panzer
-        - Tim
-    - Projekt Doku
-        - Jan
+     - Projekt Doku
     - Klassendiagramme
-        - Henry
-        - Jan
-        - Erstellt mir KI mir unseren Handgeschriebenen vorlagen.
+       - Erstellt mir KI mir unseren Handgeschriebenen vorlagen.
 
             ```text
             "Wir müssen nach diesem Beispiel klassendiagramne erstellen. Nimm alle Schon vorhandennen klassen und mache eine übersicht als ersten scatch sozusagen. Am ende soll das game ja so sein das man per Tastatur die Kleinen panzer auf der karte steuern kann, man leben hat die man abschießen kann, ein leaderboard und eventuell ein paar kleine booster für die panzer die man einsammeln kann. Lege dafür das Dokument "Kassendiagramm.md" an und nutze Markdown mit dem Klassendiagramm feature von Mermade um diese zu erstellen
@@ -67,12 +54,9 @@ Mitglieder:
 
 - 12.11.26
     - Implementation Curser
-        - Tim
-    Implementation Bullet
-        - Tim
+    - Implementation Bullet
 - 16.11.26
     - Grafische Fixes Bullet
-        - Jan
         - KI-Prompt
 
         ```text
@@ -80,7 +64,6 @@ Mitglieder:
         ```
 
     - Kollisionen
-        - Tim
         - Wände (als Tile) hinzugefügt (Bilder laden, zeichnen)
         - gucken ob panzer der Panzer beim bewegen sich in eine Wand bewegt -> ihn zurückbewegen
     - Hintergrund
